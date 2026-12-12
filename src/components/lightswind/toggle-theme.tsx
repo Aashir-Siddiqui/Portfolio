@@ -306,8 +306,8 @@ export const ToggleTheme = ({
         );
         break;
 
-      case "none":
       default:
+        // "none" is already handled by the early return above
         break;
     }
   }, [isDark, duration, animationType]);
