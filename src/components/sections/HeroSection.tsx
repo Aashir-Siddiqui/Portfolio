@@ -9,8 +9,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Two short lines; the last part of each is highlighted
 const headline = [
-  { plain: ["Platforms", "that"], accent: "scale." },
-  { plain: ["Agents", "that"], accent: "think." },
+  { plain: ["From Code"], accent: "to" },
+  { plain: ["Cloud to"], accent: "Intelligence." },
 ];
 
 const container: Variants = {
@@ -98,11 +98,12 @@ export default function HeroSection() {
                 pauseOnHover={true}
                 repeat="infinite"
                 gradientType="linear"
-                className="text-muted"
+                className="text-gray-light"
               >
-                I turn rough ideas into live products: fast MERN apps,
-                cloud-native infrastructure and teams of AI agents that handle
-                the busywork, so you can focus on growing.
+                Full Stack Developer, DevOps &amp; Agentic AI Engineer. From first
+                sketch to live deployment, I craft fast, secure web platforms,
+                automate cloud infrastructure with CI/CD, and build AI agents
+                that keep your business moving.
               </ShinyText>
             </motion.div>
           </div>

@@ -3,6 +3,7 @@
 import AIChatbot from "@/components/Aichatbot";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import PwaRegister from "@/components/PwaRegister";
 import StickyCvButton from "@/components/StickyCvButton";
 import React, { useEffect, useState } from "react";
 
@@ -34,6 +35,7 @@ function Provider({ children }: any) {
 
   return (
     <>
+      <PwaRegister />
       <Navbar />
       {children}
       <AIChatbot />

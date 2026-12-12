@@ -278,24 +278,22 @@ export default function AIChatbot() {
             className="group fixed bottom-5 right-5 z-50 h-14 w-14 cursor-pointer rounded-full sm:bottom-6 sm:right-6"
             aria-label="Open AI assistant"
           >
-            {/* Two soft rings pulsing outward, offset from each other */}
-            {[0, 1.2].map((delay) => (
+            {/* Breathing halo: opens, then closes. No fading wave. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-0 motion-reduce:hidden"
+            >
               <motion.span
-                key={delay}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full border-2 border-primary motion-reduce:hidden"
-                initial={{ scale: 1, opacity: 0 }}
-                animate={{ scale: [1, 1.75], opacity: [0.45, 0] }}
+                className="absolute inset-0 rounded-full border border-primary/40 bg-primary/20"
+                animate={{ scale: [1, 1.28, 1], opacity: [0.7, 0.35, 0.7] }}
                 transition={{
-                  duration: 2.4,
-                  delay,
-                  ease: "easeOut",
+                  duration: 2.6,
+                  ease: "easeInOut",
                   repeat: Infinity,
-                  repeatDelay: 0.4,
                 }}
               />
-            ))}
-            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-primary text-background shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-hover group-active:scale-95">
+            </span>
+            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-primary text-background transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-hover group-active:scale-95">
               <BotMessageSquare className="h-6 w-6" />
             </span>
           </motion.button>
@@ -441,8 +439,8 @@ export default function AIChatbot() {
                 {/* Typing indicator */}
                 {isLoading && (
                   <div className="flex gap-2.5">
-                    <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                      <Bot className="h-4 w-4" />
+                    <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center text-primary">
+                      <Bot className="h-6 w-6" />
                     </div>
                     <div className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-border/50 bg-surface px-4 py-3.5">
                       {[0, 150, 300].map((delay) => (

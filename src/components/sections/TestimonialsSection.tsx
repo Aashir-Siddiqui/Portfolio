@@ -94,10 +94,23 @@ export default function TestimonialsSection() {
                   key={testimonial.id}
                   className="min-w-0 flex-[0_0_100%] px-3 sm:flex-[0_0_50%] lg:flex-[0_0_33.3333%]"
                 >
-                  <TestimonialCard
-                    testimonial={testimonial}
-                    isActive={index === selectedIndex}
-                  />
+                  <motion.div
+                    className="h-full"
+                    initial={{ opacity: 0, y: 60, rotate: 3, scale: 0.92 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 120,
+                      damping: 16,
+                      delay: (index % 3) * 0.15,
+                    }}
+                  >
+                    <TestimonialCard
+                      testimonial={testimonial}
+                      isActive={index === selectedIndex}
+                    />
+                  </motion.div>
                 </div>
               ))}
             </div>
@@ -153,7 +166,7 @@ function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
     // The centered card is in focus; its neighbours step back
     <div
       className={`group relative h-full min-h-[320px] transition-all duration-500 ease-out ${
-        isActive ? "opacity-100" : "opacity-50"
+        isActive ? "-translate-y-1 opacity-100" : "translate-y-0 opacity-50"
       }`}
     >
       <div className="relative bg-surface/60 backdrop-blur-xl border border-border/20 rounded-3xl p-6 sm:p-8 overflow-hidden hover:border-primary/30 transition-colors duration-500 h-full flex flex-col">
@@ -168,7 +181,7 @@ function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
         {/* Top Section - Client Info */}
         <div className="flex items-start gap-4 mb-6 flex-shrink-0">
           <div className="relative flex-shrink-0">
-            <div className="relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center overflow-hidden p-0 sm:p-1">
+            <div className={`relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center overflow-hidden p-0 sm:p-1 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isActive ? "scale-110 rotate-0" : "scale-90 -rotate-12"}`}>
               <Image
                 src={testimonial.avatar}
                 alt={testimonial.name}

@@ -38,9 +38,20 @@ const rise: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
 };
 
-const pop: Variants = {
-  hidden: { scale: 0, rotate: -45 },
-  show: { scale: 1, rotate: 0, transition: { type: "spring", stiffness: 280, damping: 18 } },
+// Icon badge: a ring draws itself around the badge, then the icon settles into focus
+const ring: Variants = {
+  hidden: { pathLength: 0, opacity: 0 },
+  show: { pathLength: 1, opacity: 1, transition: { duration: 1.1, ease: EASE } },
+};
+
+const focusIn: Variants = {
+  hidden: { opacity: 0, scale: 0.7, filter: "blur(6px)" },
+  show: {
+    opacity: 1,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.8, delay: 0.35, ease: EASE },
+  },
 };
 
 const line: Variants = {
@@ -105,12 +116,29 @@ function ServiceCard({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(320px_circle_at_var(--x)_var(--y),color-mix(in_srgb,var(--primary)_12%,transparent),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      <motion.div
-        variants={pop}
-        className="relative mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-background"
-      >
-        <Icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
-      </motion.div>
+      <div className="relative mb-6 h-14 w-14">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 56 56"
+          className="absolute inset-0 -rotate-90 text-primary transition-transform duration-700 ease-out group-hover:rotate-[270deg]"
+        >
+          <motion.circle
+            variants={ring}
+            cx="28"
+            cy="28"
+            r="27"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span className="absolute inset-1.5 flex items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-500 group-hover:bg-primary group-hover:text-background">
+          <motion.span variants={focusIn} className="flex">
+            <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          </motion.span>
+        </span>
+      </div>
 
       <motion.h3
         variants={rise}

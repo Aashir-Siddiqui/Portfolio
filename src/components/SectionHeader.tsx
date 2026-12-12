@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import ShinyText from "./lightswind/shiny-text";
 
 interface SectionHeaderProps {
   title: string;
@@ -27,8 +28,20 @@ export default function SectionHeader({
         {title}
       </h2>
       {description && (
-        <p className="mx-auto max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-          {description}
+        <p className="mx-auto max-w-2xl">
+          <ShinyText
+            size="xl"
+            weight="normal"
+            speed={4}
+            intensity={1}
+            shineWidth={80}
+            pauseOnHover={true}
+            repeat="infinite"
+            gradientType="linear"
+            className="text-muted"
+          >
+            {description}
+          </ShinyText>
         </p>
       )}
     </motion.div>

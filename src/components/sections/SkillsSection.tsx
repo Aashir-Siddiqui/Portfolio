@@ -30,10 +30,11 @@ export default function SkillsSection() {
         {[firstRowSkills, secondRowSkills, thirdRowSkills].map((row, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, x: i % 2 ? -80 : 80, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, x: i % 2 ? -160 : 160, rotateX: 60, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, x: 0, rotateX: 0, filter: "blur(0px)" }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1, delay: i * 0.2, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformPerspective: 900 }}
           >
             <MarqueeRow skills={row} direction={i % 2 ? "left" : "right"} />
           </motion.div>
@@ -125,8 +126,11 @@ function SkillCard({
   const [showName, setShowName] = useState(false);
 
   return (
-    <div
+    <motion.div
       className="flex-shrink-0 relative"
+      whileHover={{ y: -10, scale: 1.08, rotate: -3 }}
+      whileTap={{ scale: 0.95 }}
+      transition={{ type: "spring", stiffness: 300, damping: 15 }}
       onMouseEnter={() => setShowName(true)}
       onMouseLeave={() => setShowName(false)}
     >
@@ -187,6 +191,6 @@ function SkillCard({
           </span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { faqsData } from "@/lib/data";
 import { SECTION_CONTAINER } from "@/lib/layout";
+import ShinyText from "@/components/lightswind/shiny-text";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -131,8 +132,20 @@ export default function FaqSection() {
             <h2 className="mb-5 text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
               {faqsData.heading}
             </h2>
-            <p className="mx-auto max-w-md text-base leading-7 text-muted sm:text-lg sm:leading-8 lg:mx-0">
-              {faqsData.subHeading}
+            <p className="mx-auto max-w-md lg:mx-0">
+              <ShinyText
+                size="xl"
+                weight="normal"
+                speed={4}
+                intensity={1}
+                shineWidth={80}
+                pauseOnHover={true}
+                repeat="infinite"
+                gradientType="linear"
+                className="text-muted"
+              >
+                {faqsData.subHeading}
+              </ShinyText>
             </p>
           </motion.div>
 

@@ -126,10 +126,16 @@ export default function ProjectsSection() {
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: index * 0.04 }}
+                initial={{ opacity: 0, y: 56, scale: 0.9, rotateX: 18 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{
+                  duration: 0.7,
+                  delay: (index % 4) * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{ transformPerspective: 900 }}
               >
                 <ProjectCard
                   project={project}
