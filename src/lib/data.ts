@@ -1,225 +1,246 @@
 export const aboutData = {
   intro: {
-    name: "Aashir Siddiqui",
-    role: "Full-Stack Developer & Creative Engineer",
+    name: "Aashir Ahmed Siddiqui",
+    role: "Full Stack Developer and Agentic AI Engineer",
     description: [
-      "I’m a Full-Stack Developer focused on building fast, scalable, and production-ready web applications. I have hands-on experience across the complete product lifecycle from designing intuitive, responsive user interfaces to architecting robust backend systems and APIs.",
-      ,
+      "I turn ambitious ideas into purposeful digital experiences through Full Stack development, Agentic AI, and DevOps. I combine clear strategy, thoughtful design, and reliable delivery to build products that feel intuitive, work consistently, and support the people who use them. My approach brings intelligent capabilities into practical workflows, makes complex experiences feel simpler, and gives digital products a dependable foundation as they grow. I value clarity, purposeful collaboration, and steady progress at every stage, creating solutions that adapt as needs change and deliver lasting impact.",
     ],
   },
 
   specializations: [
-    "Full-Stack Web Development",
-    "Frontend Development (React, Next.js, Tailwind CSS, shadcn/ui)",
-    "Backend Development (Node.js, Express, FastAPI)",
-    "REST & GraphQL APIs (Apollo Server)",
-    "Database Design & Management (MongoDB, MySQL, PostgreSQL)",
-    "ORM & Query Builders (Prisma, Mongoose, Sequelize)",
-    "Cloud & Backend Services (Firebase, Supabase, Appwrite)",
-    "Caching, Queues & Messaging (Redis, Kafka, BullMQ)",
-    "Containerization & Deployment (Docker, Vercel, Netlify)",
-    "UI/UX & Visual Design (Adobe Illustrator, Canva)",
+    "Full Stack Development with MERN",
+    "React.js and Next.js",
+    "Node.js and Express.js",
+    "Python and FastAPI",
+    "Agentic AI with LangGraph",
+    "RAG with LangChain and HuggingFace",
+    "AWS, Docker, and Kubernetes",
+    "RabbitMQ and Apache Kafka",
+    "MongoDB, PostgreSQL, and MySQL",
+    "Redis and BullMQ",
   ],
 
   tagline:
-    "Building scalable, secure, and maintainable full-stack solutions using modern technologies.",
+    "Building production-ready full-stack applications, cloud infrastructure, and AI-powered systems.",
 };
 
 export const allSkills = [
-  { id: "1", name: "Apollo", logo: "/skills/apollo.svg" },
-  { id: "2", name: "Appwrite", logo: "/skills/appwrite.svg" },
-  { id: "3", name: "Axios", logo: "/skills/axios.svg" },
-  { id: "4", name: "Bootstrap", logo: "/skills/bootstrap.svg" },
-  { id: "5", name: "Canva", logo: "/skills/canva.svg" },
-  { id: "6", name: "CSS3", logo: "/skills/css.svg" },
-  { id: "7", name: "Docker", logo: "/skills/docker.svg" },
-  { id: "8", name: "Express.js", logo: "/skills/express.svg" },
-  { id: "9", name: "FastAPI", logo: "/skills/fastapi.svg" },
-  { id: "10", name: "Firebase", logo: "/skills/firebase.svg" },
-  { id: "11", name: "GraphQL", logo: "/skills/graphql.svg" },
-  { id: "12", name: "HTML5", logo: "/skills/html.svg" },
-  { id: "13", name: "Illustrator", logo: "/skills/illustrator.svg" },
-  { id: "14", name: "JavaScript", logo: "/skills/js.svg" },
-  { id: "15", name: "JWT", logo: "/skills/jwt.svg" },
-  { id: "16", name: "Kafka", logo: "/skills/kafka.svg" },
-  { id: "17", name: "MongoDB", logo: "/skills/mongodb.svg" },
-  { id: "18", name: "Mongoose", logo: "/skills/mongoose.svg" },
-  { id: "19", name: "MySQL", logo: "/skills/mysql.svg" },
-  { id: "20", name: "Netlify", logo: "/skills/netlify.svg" },
-  { id: "21", name: "Next.js", logo: "/skills/next.svg" },
-  { id: "22", name: "Node.js", logo: "/skills/node.svg" },
-  { id: "23", name: "PostgreSQL", logo: "/skills/postgre.svg" },
-  { id: "24", name: "React", logo: "/skills/react.svg" },
-  { id: "25", name: "Redis", logo: "/skills/redis.svg" },
-  { id: "26", name: "Supabase", logo: "/skills/supabase.svg" },
-  { id: "27", name: "Tailwind CSS", logo: "/skills/tailwind.svg" },
-  { id: "28", name: "TypeScript", logo: "/skills/ts.svg" },
-  { id: "29", name: "Prisma", logo: "/skills/prisma.svg" },
-  { id: "30", name: "Python", logo: "/skills/python.svg" },
-  { id: "31", name: "React router", logo: "/skills/react-router.svg" },
-  { id: "32", name: "Redux", logo: "/skills/redux.svg" },
-  { id: "33", name: "ShadCn", logo: "/skills/shadcn.svg" },
-  { id: "34", name: "Vercel", logo: "/skills/vercel.svg" },
-  { id: "35", name: "Vite", logo: "/skills/vite.svg" },
-  { id: "36", name: "Sequelize", logo: "/skills/sequelize.svg" },
-  { id: "37", name: "Postman", logo: "/skills/postman.svg" },
-  { id: "38", name: "Npm", logo: "/skills/npm.svg" },
-  { id: "39", name: "Pnpm", logo: "/skills/pnpm.svg" },
-  { id: "40", name: "Git", logo: "/skills/git.svg" },
-  { id: "41", name: "Twilio", logo: "/skills/twilio.svg" },
-  { id: "42", name: "Github", logo: "/skills/github.svg" },
-  { id: "43", name: "HuggingFace", logo: "/skills/huggingface.svg" },
-  { id: "44", name: "Ollama", logo: "/skills/ollama.svg" },
-  { id: "45", name: "LangChain", logo: "/skills/langchain.svg" },
-  { id: "46", name: "Pydantic", logo: "/skills/pydantic.svg" },
-  { id: "47", name: "Cloudinary", logo: "/skills/cloudinary.svg" },
-  { id: "48", name: "linux", logo: "/skills/linux.svg" },
-  { id: "49", name: "Ubuntu", logo: "/skills/ubuntu.svg" },
-  { id: "50", name: "ChromaDB", logo: "/skills/chroma.svg" },
-  { id: "51", name: "Railway", logo: "/skills/railway.svg" },
-  { id: "52", name: "Render", logo: "/skills/render.svg" },
+  { id: "1", name: "HTML5", logo: "/skills/html.svg" },
+  { id: "2", name: "CSS3", logo: "/skills/css.svg" },
+  { id: "3", name: "JavaScript (ES6+)", logo: "/skills/js.svg" },
+  { id: "4", name: "TypeScript", logo: "/skills/ts.svg" },
+  { id: "5", name: "React.js", logo: "/skills/react.svg" },
+  { id: "6", name: "Next.js", logo: "/skills/next.svg" },
+  { id: "7", name: "Redux Toolkit", logo: "/skills/redux.svg" },
+  { id: "8", name: "Bootstrap", logo: "/skills/bootstrap.svg" },
+  { id: "9", name: "Tailwind CSS", logo: "/skills/tailwind.svg" },
+  { id: "10", name: "shadcn/ui", logo: "/skills/shadcn.svg" },
+  { id: "11", name: "Node.js", logo: "/skills/node.svg" },
+  { id: "12", name: "Express.js", logo: "/skills/express.svg" },
+  { id: "13", name: "Python", logo: "/skills/python.svg" },
+  { id: "14", name: "FastAPI", logo: "/skills/fastapi.svg" },
+  { id: "15", name: "Rest Api", logo: "/skills/rest-api.svg" },
+  { id: "16", name: "GraphQL", logo: "/skills/graphql.svg" },
+  { id: "17", name: "LangGraph", logo: "/skills/langgraph.svg" },
+  { id: "18", name: "LangChain", logo: "/skills/langchain.svg" },
+  { id: "19", name: "Google ADK", logo: "/skills/adk.svg" },
+  { id: "20", name: "n8n", logo:"/skills/n8n.svg" },
+  { id: "21", name: "HuggingFace Transformers", logo: "/skills/huggingface.svg" },
+  { id: "22", name: "Ollama", logo: "/skills/ollama.svg" },
+  { id: "23", name: "Pydantic", logo: "/skills/pydantic.svg" },
+  { id: "24", name: "Postman", logo:"/skills/postman.svg" },
+  { id: "25", name: "Prompt Engineering", logo:"/skills/prompt-engineering.svg" },
+  { id: "26", name: "RabbitMQ", logo:"/skills/rabbitmq.svg" },
+  { id: "27", name: "Apache Kafka", logo: "/skills/kafka.svg" },
+  { id: "28", name: "AWS", logo:"/skills/aws.svg" },
+  { id: "29", name: "Kubernetes", logo:"/skills/kubernetes.svg" },
+  { id: "30", name: "Docker", logo: "/skills/docker.svg" },
+  { id: "31", name: "Nginx", logo:"/skills/nginx.svg" },
+  { id: "32", name: "Jenkins", logo:"/skills/jenkins.svg" },
+  { id: "33", name: "CI/CD Workflows", logo:"/skills/ci-cd-line.svg" },
+  { id: "34", name: "Git", logo: "/skills/git.svg" },
+  { id: "35", name: "GitHub", logo: "/skills/github.svg" },
+  { id: "36", name: "GitLab", logo:"/skills/gitlab.svg" },
+  { id: "37", name: "Shell Scripting", logo:"/skills/shell.svg" },
+  { id: "38", name: "MongoDB", logo: "/skills/mongodb.svg" },
+  { id: "39", name: "MySQL", logo: "/skills/mysql.svg" },
+  { id: "40", name: "PostgreSQL", logo: "/skills/postgre.svg" },
+  { id: "41", name: "ChromaDB", logo: "/skills/chroma.svg" },
+  { id: "42", name: "Pinecone", logo:"/skills/pinecone.svg" },
+  { id: "43", name: "Qdrant", logo:"/skills/qdrant.svg" },
+  { id: "44", name: "Redis", logo: "/skills/redis.svg" },
+  { id: "45", name: "BullMQ", logo:"/skills/bullmq.svg" },
+  { id: "46", name: "Firebase", logo: "/skills/firebase.svg" },
+  { id: "47", name: "Supabase", logo: "/skills/supabase.svg" },
+  { id: "48", name: "Appwrite", logo: "/skills/appwrite.svg" },
+  { id: "49", name: "Adobe Illustrator", logo: "/skills/illustrator.svg" },
+  { id: "50", name: "Canva", logo: "/skills/canva.svg" },
+  { id: "51", name: "RAG Pipelines", logo:"/skills/rag.svg" },
+  { id: "52", name: "Excel", logo:"/skills/excel.svg" },
+  { id: "53", name: "MS Word", logo:"/skills/word.svg" },
 ];
 
+export const resumeData = {
+  contact: {
+    phone: "03701082668",
+    email: "aashirsiddiqui217@gmail.com",
+    location: "Karachi, 75850, Pakistan",
+    linkedin: "https://www.linkedin.com/in/aashir-siddiqui-88a676394",
+    github: "https://github.com/Aashir-Siddiqui",
+    portfolio: "https://aashirsiddiqui.vercel.app",
+  },
+  experience: [
+    {
+      company: "Nestologies",
+      role: "Full Stack Developer",
+      period: "Aug 2025 to Nov 2026",
+      highlights: [
+        "Developed and maintained scalable MERN stack applications using React, Next.js, Node.js, Express.js, and MongoDB.",
+        "Designed secure REST and GraphQL APIs, and configured Nginx as a reverse proxy, load balancer, and API gateway.",
+        "Architected event-driven microservices with RabbitMQ and Apache Kafka.",
+        "Optimized PostgreSQL, MySQL, and MongoDB queries; used Redis caching and BullMQ for background jobs.",
+        "Containerized applications with Docker, deployed workloads on Kubernetes and AWS, and managed CI/CD pipelines.",
+      ],
+    },
+  ],
+  aiExperience: {
+    heading: "AI-Powered Applications & Integrations",
+    highlights: [
+      "Built multi-agent workflows, stateful conversational flows, and graph-based systems with LangGraph.",
+      "Built RAG pipelines with LangChain and HuggingFace embeddings for document Q&A.",
+      "Developed local LLM applications with Ollama for privacy-first AI features.",
+      "Integrated HuggingFace Transformers for text classification, summarization, and sentiment analysis.",
+      "Built FastAPI backends with async endpoints, Pydantic validation, and AI model integrations.",
+    ],
+  },
+  education: [
+    {
+      institution: "Board of Secondary Education Karachi",
+      qualification: "Matric",
+      period: "May 2024",
+    },
+    {
+      institution: "Board of Intermediate Education Karachi",
+      qualification: "Intermediate",
+      period: "Jul 2026",
+    },
+    {
+      institution: "SMIT, Saylani Mass IT Training",
+      qualification: "Web and Mobile App Development",
+      period: "Jun 2024 to Aug 2025",
+    },
+    {
+      institution: "Virtual University of Pakistan",
+      qualification: "BS Computer Science",
+      period: "Present",
+    },
+  ],
+};
+
 export const servicesData = {
-  heading: "My Services",
+  heading: "How I Can Help",
   subHeading:
-    "I provide end-to-end development services focused on performance, scalability, and clean architecture.",
+    "Reliable products, smart automation, and solid cloud foundations.",
 
   services: [
     {
-      id: "frontend",
-      title: "Frontend Development",
+      id: "full-stack",
+      title: "Full-Stack Development",
       description:
-        "Building modern, responsive, and high-performance user interfaces using the latest frontend technologies.",
+        "I build web platforms, mobile apps, enterprise systems, integrations, and AI-powered workflows designed for reliability, performance, and long-term scale.",
       points: [
-        "React.js & Next.js applications",
-        "TypeScript-based scalable UI",
-        "Tailwind CSS, Bootstrap & shadcn/ui",
-        "SEO-friendly and accessible UI",
-        "Pixel-perfect and responsive layouts",
+        "Web platforms with React and Next.js",
+        "Secure REST and GraphQL APIs",
+        "MongoDB, PostgreSQL, and MySQL databases",
+        "Third-party integrations and AI features",
       ],
-      icon: "layout",
     },
     {
-      id: "backend",
-      title: "Backend Development",
+      id: "ai-automation",
+      title: "AI Automation & Intelligent Agents",
       description:
-        "Designing secure, scalable, and efficient backend systems for real-world applications.",
+        "I design intelligent agents and automated workflows that take repetitive tasks off your team’s plate, connect the work you already do, and leave more room for high-value decisions.",
       points: [
-        "Node.js & Express.js APIs",
-        "Python & FastAPI backend services",
-        "REST & GraphQL APIs (Apollo Server)",
-        "Authentication & authorization",
-        "Clean architecture & best practices",
+        "Multi-agent workflows with LangGraph",
+        "RAG pipelines for document Q&A",
+        "Workflow automation with n8n",
+        "Local, privacy-first LLMs with Ollama",
       ],
-      icon: "server",
     },
     {
-      id: "database",
-      title: "Database & Data Management",
+      id: "saas-paas",
+      title: "SaaS & PaaS",
       description:
-        "Building reliable data layers with optimized queries and scalable database design.",
+        "I build scalable software products and cloud platforms with thoughtful user experiences, dependable foundations, and room to grow as your business evolves.",
       points: [
-        "MongoDB, MySQL & PostgreSQL",
-        "ORMs: Prisma, Mongoose, Sequelize",
-        "Schema design & migrations",
-        "Performance optimization",
-        "Data security & integrity",
+        "Scalable multi-tenant product architecture",
+        "Subscription and billing-ready platforms",
+        "Clean APIs and admin dashboards",
+        "Built to grow with your business",
       ],
-      icon: "database",
     },
     {
-      id: "cloud",
-      title: "Cloud & Backend Services",
+      id: "devops-cloud",
+      title: "DevOps & Cloud Infrastructure",
       description:
-        "Integrating modern backend services and cloud platforms to accelerate development.",
+        "I create secure cloud foundations and dependable deployment workflows that keep your systems fast, available, and ready to scale.",
       points: [
-        "Firebase, Supabase & Appwrite",
-        "Authentication & storage services",
-        "Serverless & managed backends",
-        "Real-time databases",
-        "Cloud-based scaling",
+        "Cloud deployments on AWS",
+        "Docker and Kubernetes workloads",
+        "Automated CI/CD pipelines",
+        "Nginx, monitoring, and secure setups",
       ],
-      icon: "cloud",
-    },
-    {
-      id: "devops",
-      title: "DevOps & Deployment",
-      description:
-        "Deploying and maintaining production-ready applications with modern DevOps practices.",
-      points: [
-        "Docker containerization",
-        "Deployment on Vercel & Netlify",
-        "Redis caching strategies",
-        "Kafka & BullMQ for background jobs",
-        "Environment & CI/CD setup",
-      ],
-      icon: "settings",
-    },
-    {
-      id: "design",
-      title: "UI/UX & Creative Design",
-      description:
-        "Creating visually appealing and user-friendly designs that enhance user experience.",
-      points: [
-        "Adobe Illustrator & Canva",
-        "Modern UI layouts",
-        "Consistent design systems",
-        "User-centered design approach",
-        "Brand-focused visuals",
-      ],
-      icon: "palette",
     },
   ],
 };
 
 export const processData = {
-  heading: "My Development Process",
+  heading: "From First Commit to Production",
   subHeading:
-    "A clear, structured workflow focused on building scalable and high-quality digital products.",
+    "The stages I work across, from application code and AI workflows to data and cloud delivery.",
 
   steps: [
     {
       id: 1,
-      title: "Discovery & Requirements",
+      title: "Application Engineering",
       description:
-        "I start by understanding your business goals, target users, and technical needs. Through discussions and research, I define a clear project scope and ensure the solution aligns with your vision from day one.",
-      tags: ["Research", "Requirements", "Strategy", "Planning"],
+        "I build and maintain MERN applications with React, Next.js, Node.js, and Express.js, with a focus on clean structure and maintainable code.",
+      tags: ["React", "Next.js", "Node.js", "MongoDB"],
     },
     {
       id: 2,
-      title: "Planning & System Design",
+      title: "APIs & Services",
       description:
-        "I design user flows, wireframes, and system architecture while selecting the most suitable tech stack. This phase results in a clear roadmap, scalable architecture, and well-defined milestones.",
-      tags: ["System Design", "Architecture", "Tech Stack", "Roadmap"],
+        "I design secure REST and GraphQL APIs and connect services through event-driven messaging, with Nginx handling proxying and routing.",
+      tags: ["REST", "GraphQL", "RabbitMQ", "Kafka"],
     },
     {
       id: 3,
-      title: "Development",
+      title: "AI & Agent Workflows",
       description:
-        "I build clean, scalable, and production-ready applications using modern frameworks and best practices. Frontend and backend components are developed with a strong focus on performance, security, and maintainability.",
-      tags: ["Frontend", "Backend", "APIs", "Clean Code"],
+        "I build multi-agent workflows, document Q&A pipelines, and privacy-first local LLM features with modern AI frameworks.",
+      tags: ["LangGraph", "LangChain", "HuggingFace", "Ollama"],
     },
     {
       id: 4,
-      title: "Testing & Quality Assurance",
+      title: "Data & Performance",
       description:
-        "I thoroughly test the application to ensure reliability, performance, and security. Bugs are identified early through automated and manual testing across devices and browsers.",
-      tags: ["Testing", "Performance", "Security", "QA"],
+        "I optimize PostgreSQL, MySQL, and MongoDB queries, and keep applications fast with Redis caching and BullMQ background jobs.",
+      tags: ["PostgreSQL", "MySQL", "Redis", "BullMQ"],
     },
     {
       id: 5,
-      title: "Deployment",
+      title: "Containers & Cloud",
       description:
-        "After testing, I deploy the application to secure, scalable cloud environments with proper configurations, monitoring, and CI/CD pipelines for smooth production releases.",
-      tags: ["Deployment", "CI/CD", "Cloud", "DevOps"],
+        "I containerize applications with Docker and run workloads on Kubernetes and AWS for consistent, scalable deployments.",
+      tags: ["Docker", "Kubernetes", "AWS", "Nginx"],
     },
     {
       id: 6,
-      title: "Maintenance & Support",
+      title: "CI/CD & Delivery",
       description:
-        "Post-launch, I provide ongoing support, performance monitoring, updates, and feature enhancements to ensure long-term stability and scalability.",
-      tags: ["Maintenance", "Monitoring", "Scaling", "Support"],
+        "I automate builds, checks, and releases with CI/CD pipelines, so every change reaches production reliably.",
+      tags: ["CI/CD", "Jenkins", "GitHub", "GitLab"],
     },
   ],
 };
@@ -227,7 +248,7 @@ export const processData = {
 export const faqsData = {
   heading: "Frequently Asked Questions",
   subHeading:
-    "Clear answers to common questions about my services, workflow, and technical expertise.",
+    "Answers about my full-stack, Agentic AI, and DevOps experience.",
 
   faqs: [
     {
@@ -246,7 +267,7 @@ export const faqsData = {
       id: 3,
       question: "Which technologies do you specialize in?",
       answer:
-        "I specialize in React, Next.js, TypeScript, Node.js, Python, FastAPI, GraphQL, and modern relational and NoSQL databases.",
+        "My CV lists React, Next.js, TypeScript, Node.js, Python, FastAPI, GraphQL, LangGraph, LangChain, HuggingFace Transformers, Ollama, AWS, Kubernetes, MongoDB, PostgreSQL, and more.",
     },
     {
       id: 4,
@@ -282,11 +303,94 @@ export const faqsData = {
 };
 
 export const projectsData = {
-  heading: "Featured Projects",
+  heading: "Selected Work",
   subHeading:
-    "A selection of real-world projects showcasing my expertise in full-stack development, AI integration, and modern UI engineering.",
+    "Full-stack platforms, AI-powered products, and polished interfaces, built with a focus on performance, reliability, and clean design.",
 
   projects: [
+    {
+      id: 7,
+      title: "NestoOMS",
+      category: "Restaurant Ordering & Management SaaS",
+      description:
+        "A multi-outlet restaurant platform with an admin dashboard, branch management, walk-in POS, table management, inventory, kitchen display, and QR dine-in ordering, built to scale as a white-label product.",
+      mediaType: "image" as const,
+      mediaUrl: "/projects/nestooms-modal.webp",
+      thumbnailUrl: "/projects/nestooms.webp",
+      liveUrl: "https://www.nestologies.com/",
+      githubUrl: "",
+      techStack: [
+        "Next.js",
+        "Node.js",
+        "Express.js",
+        "Socket.io",
+        "Redis",
+        "MySQL",
+        "Sequelize",
+        "Expo React Native",
+        "Chart.js",
+        "PWA",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Jenkins",
+      ],
+      type: "Full-Stack SaaS",
+    },
+
+    {
+      id: 8,
+      title: "Nestologies",
+      category: "Agency Website & Products Platform",
+      description:
+        "A multilingual agency website with a products showcase, an animated roadmap flow, contact workflows, and NestoBot, an AI assistant that answers questions about the company's services.",
+      mediaType: "image" as const,
+      mediaUrl: "/projects/nestologies-modal.webp",
+      thumbnailUrl: "/projects/nestologies.webp",
+      liveUrl: "https://www.nestologies.com/",
+      githubUrl: "",
+      techStack: [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "GSAP",
+        "Swiper",
+        "LangChain",
+        "LangGraph",
+        "Postgres",
+        "Vercel",
+      ],
+      type: "Full-Stack + AI",
+    },
+
+    {
+      id: 6,
+      title: "Forever",
+      category: "Ecommerce Web Application",
+      description:
+        "A full-stack ecommerce platform with a customer storefront and a separate admin panel, secure JWT and Google sign-in, and Cloudinary-powered image management.",
+      mediaType: "image" as const,
+      mediaUrl: "/projects/ecommerce-modal.webp",
+      thumbnailUrl: "/projects/ecommerce.webp",
+      liveUrl: "",
+      githubUrl: "https://github.com/Aashir-Siddiqui/e-commerce",
+      techStack: [
+        "React 19",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Node.js",
+        "Express.js",
+        "MySQL",
+        "Sequelize",
+        "JWT Authentication",
+        "Google OAuth",
+        "Cloudinary",
+      ],
+      type: "Full-Stack",
+    },
+
     {
       id: 1,
       title: "MediVault AI",
@@ -296,7 +400,8 @@ export const projectsData = {
       mediaType: "video" as const,
       mediaUrl:
         '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7400168869736382464?collapsed=1" height="542" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>',
-      thumbnailUrl: "/projects/medivault-ai.png",
+      thumbnailUrl: "/projects/medivault-ai.webp",
+      modalImageUrl: "/projects/medivault-ai-modal.webp",
       liveUrl:
         "https://www.linkedin.com/posts/aashir-siddiqui-88a676394_medivaultai-healthcareinnovation-ai-activity-7400170217194102784-TbUH?utm_source=share&utm_medium=member_desktop",
       githubUrl: "https://github.com/Aashir-Siddiqui/MediVaultAI",
@@ -325,7 +430,8 @@ export const projectsData = {
       mediaType: "video" as const,
       mediaUrl:
         '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7389770231876890624?collapsed=1" height="542" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>',
-      thumbnailUrl: "/projects/flashchat.png",
+      thumbnailUrl: "/projects/flash-chat.webp",
+      modalImageUrl: "/projects/flash-chat-modal.webp",
       liveUrl:
         "https://www.linkedin.com/posts/aashir-siddiqui-88a676394_mern-socketio-fullstackdeveloper-activity-7389770598639611904-j7kJ?utm_source=share&utm_medium=member_desktop",
       githubUrl: "https://github.com/Aashir-Siddiqui/Flash-Chat",
@@ -350,7 +456,8 @@ export const projectsData = {
       description:
         "A modern AI agency landing page focused on performance, smooth animations, and conversion-driven UI design.",
       mediaType: "image" as const,
-      mediaUrl: "/projects/agency-ai.png",
+      mediaUrl: "/projects/agency-ai-modal.webp",
+      thumbnailUrl: "/projects/agency-ai.webp",
       liveUrl: "https://agency-ai-aashir.netlify.app/",
       githubUrl: "https://github.com/Aashir-Siddiqui/Agency-Ai",
       techStack: [
@@ -372,7 +479,8 @@ export const projectsData = {
       description:
         "A premium corporate website with immersive animations, 3D visuals, and interactive user experiences.",
       mediaType: "image" as const,
-      mediaUrl: "/projects/atriom-tech.png",
+      mediaUrl: "/projects/atriom-tech-modal.webp",
+      thumbnailUrl: "/projects/atriom-tech.webp",
       liveUrl: "https://atriom-technologies.vercel.app/",
       githubUrl: "https://github.com/Aashir-Siddiqui/Atriom-Technologies",
       techStack: [
@@ -394,7 +502,7 @@ export const projectsData = {
       description:
         "A fast and intuitive currency converter with real-time exchange rates and animated UI interactions.",
       mediaType: "image" as const,
-      mediaUrl: "/projects/currency-converter.png",
+      mediaUrl: "/projects/currency-converter.webp",
       liveUrl: "https://currencyconverter-aashir.netlify.app/",
       githubUrl: "https://github.com/Aashir-Siddiqui/Currency-Converter",
       techStack: [
@@ -407,34 +515,13 @@ export const projectsData = {
       ],
       type: "Frontend",
     },
-
-    {
-      id: 6,
-      title: "Todo Master",
-      category: "Task Management Application",
-      description:
-        "A full-stack task management application with authentication, protected routes, and persistent storage.",
-      mediaType: "image" as const,
-      mediaUrl: "/projects/todo-master.png",
-      liveUrl: "https://todomaster-aashir.vercel.app/",
-      githubUrl: "https://github.com/Aashir-Siddiqui/Todo-Master",
-      techStack: [
-        "Next.js",
-        "React",
-        "Tailwind CSS",
-        "MongoDB",
-        "JWT Authentication",
-        "CRUD Operations",
-      ],
-      type: "Full-Stack",
-    },
   ],
 };
 
 export const testimonialsData = {
-  heading: "What Clients Say",
+  heading: "Trusted by Clients & Collaborators",
   subHeading:
-    "Feedback from clients and collaborators I've worked with on real-world projects.",
+    "Feedback on the quality, communication, and results of the work I deliver.",
   testimonials: [
     {
       id: 1,

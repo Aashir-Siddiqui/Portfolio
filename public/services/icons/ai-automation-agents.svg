@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">AI automation and intelligent agents</title>
+  <desc id="desc">Simple connected workflows pass through a calm, central AI agent.</desc>
+  <style>
+    .line{stroke:#c9c8c1;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .muted{stroke:#6e7474;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+    .accent{stroke:#8fd5dd;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .flow{stroke-dasharray:3 7;animation:flow 5s linear infinite}
+    .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.6s ease-in-out infinite}
+    .delay{animation-delay:1.2s}
+    @keyframes flow{to{stroke-dashoffset:-40}}
+    @keyframes pulse{0%,100%{opacity:.42;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+  </style>
+  <g class="muted">
+    <path d="M42 34h22c8 0 13 6 18 14l5 7"/>
+    <path d="M42 60h43"/>
+    <path d="M42 86h22c8 0 13-6 18-14l5-7"/>
+    <path d="M115 55h22c8 0 12-15 20-15h4"/>
+    <path d="M115 60h46"/>
+    <path d="M115 65h22c8 0 12 15 20 15h4"/>
+  </g>
+  <g class="line">
+    <rect x="18" y="25" width="24" height="18" rx="4"/>
+    <rect x="18" y="51" width="24" height="18" rx="4"/>
+    <rect x="18" y="77" width="24" height="18" rx="4"/>
+    <path d="M24 31h12m-12 4h8M24 57h12m-12 4h8M24 83h12m-12 4h8"/>
+    <circle cx="164" cy="40" r="7"/>
+    <circle cx="164" cy="60" r="7"/>
+    <circle cx="164" cy="80" r="7"/>
+    <path d="m161 40 2 2 4-5M161 60h6m-6 20h6"/>
+  </g>
+  <circle class="muted" cx="100" cy="60" r="29"/>
+  <circle class="accent pulse" cx="100" cy="60" r="23"/>
+  <circle class="line" cx="100" cy="60" r="12"/>
+  <g class="accent">
+    <path d="M100 43v5m0 24v5m-17-17h5m24 0h5"/>
+    <circle cx="100" cy="60" r="3" fill="#8fd5dd"/>
+  </g>
+  <path class="accent flow" d="M42 60h43m30 0h49"/>
+  <circle class="accent pulse delay" cx="100" cy="31" r="2.2" fill="#8fd5dd"/>
+</svg>

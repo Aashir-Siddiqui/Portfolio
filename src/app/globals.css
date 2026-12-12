@@ -1,6 +1,10 @@
 @import "tailwindcss";
 /* @plugin "lightswind/plugin"; */
 
+/* Make Tailwind's dark: variant follow the .dark class (the theme toggle),
+   not the OS setting, so dark: styles switch together with the CSS variables. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* Light Mode Colors (Default) */
   --background: #ffffff;
@@ -10,7 +14,7 @@
   --primary-dark: #004449;
   --surface: #f5f5f5;
   --surface-light: #fafafa;
-  --border: #e5e5e5;
+  --border: #bebebe;
   --muted: #666666;
   --white: #ffffff;
   --gray-light: #717171;
@@ -20,9 +24,9 @@
   /* Dark Mode Colors */
   --background: #0a0a0a;
   --foreground: #e5e5e5;
-  --primary: #f5c246;
-  --primary-hover: #e0b037;
-  --primary-dark: #c9a033;
+  --primary: #a8aa9f;
+  --primary-hover: #94968c;
+  --primary-dark: #7c7e76;
   --surface: #171717;
   --surface-light: #2a2a2a;
   --border: #333333;
@@ -54,7 +58,17 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* While the theme is switching, disable every CSS transition so all colours
+   change in the same frame (otherwise the view-transition snapshot captures
+   elements halfway through their 300ms colour fade). Added/removed by
+   ToggleTheme. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* Heading Styles */
@@ -68,6 +82,17 @@ h6 {
   /* font-weight: 400; */
 }
 
+/* Roobert font scope: apply to a section and all its headings */
+.font-roobert,
+.font-roobert h1,
+.font-roobert h2,
+.font-roobert h3,
+.font-roobert h4,
+.font-roobert h5,
+.font-roobert h6 {
+  font-family: var(--font-roobert), system-ui, sans-serif;
+}
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
@@ -75,7 +100,7 @@ html {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 0px;
 }
 
 ::-webkit-scrollbar-track {
@@ -83,14 +108,9 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: transparent;
   border-radius: 10px;
   opacity: 0.5;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-hover);
-  opacity: 0.7;
 }
 
 /* Selection color */
@@ -135,4 +155,17 @@ html {
 
 .dark .hero-gradient {
   opacity: 3;
+}
+
+/* Theme-aware icon pair: show the light-theme icon by default, swap in dark */
+.theme-icon-dark {
+  display: none;
+}
+
+.dark .theme-icon-dark {
+  display: block;
+}
+
+.dark .theme-icon-light {
+  display: none;
 }

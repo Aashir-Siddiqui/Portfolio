@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Provider from "./Provider";
 import { StructuredData } from "./StructuredData";
@@ -18,6 +19,39 @@ const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
   preload: true,
+});
+
+const roobert = localFont({
+  variable: "--font-roobert",
+  src: [
+    {
+      path: "../fonts/roobert/RoobertTRIAL-Light-BF67243fd502239.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../fonts/roobert/RoobertTRIAL-Regular-BF67243fd53fdf2.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/roobert/RoobertTRIAL-Medium-BF67243fd53e059.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/roobert/RoobertTRIAL-SemiBold-BF67243fd54213d.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../fonts/roobert/RoobertTRIAL-Bold-BF67243fd540abb.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 // SEO Metadata
@@ -105,7 +139,7 @@ export const metadata: Metadata = {
     description:
       "Full-Stack Developer specializing in React, Next.js, Node.js, and AI integration.",
     creator: "@AashirSiddiquiX",
-    images: ["/logo.png"],
+    images: ["/logo.svg"],
   },
 
   alternates: {
@@ -127,7 +161,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Structured Data */}
         <StructuredData />
@@ -136,8 +170,7 @@ export default function RootLayout({
         <link rel="canonical" href="https://aashirsiddiqui.vercel.app" />
 
         {/* Favicon */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
         {/* Theme Color */}
@@ -169,7 +202,10 @@ export default function RootLayout({
           data-website-id="97545cad-53fa-4128-8062-2fa7b8b0dd41"
         />
       </head>
-      <body className={`${roboto.variable} ${poppins.variable} antialiased`}>
+      <body
+        className={`${roboto.variable} ${poppins.variable} ${roobert.variable} antialiased`}
+        suppressHydrationWarning
+      >
         <Provider>{children}</Provider>
       </body>
     </html>

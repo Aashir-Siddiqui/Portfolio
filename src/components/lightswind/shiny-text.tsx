@@ -31,7 +31,7 @@ const sizeClasses = {
   sm: "text-sm",
   base: "text-base",
   lg: "text-lg",
-  xl: "text-xl",
+  xl: "text-base md:text-xl",
   "2xl": "text-2xl",
   "3xl": "text-3xl",
   "4xl": "text-4xl",

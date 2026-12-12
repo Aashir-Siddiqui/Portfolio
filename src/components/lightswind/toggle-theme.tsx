@@ -57,32 +57,51 @@ export const ToggleTheme = ({
     if (!buttonRef.current) return;
 
     const newTheme = !isDark;
+    const root = document.documentElement;
 
-    // Check if View Transitions API is supported
-    if (!document.startViewTransition) {
-      // Fallback for browsers without View Transitions API
+    const applyTheme = () => {
       setIsDark(newTheme);
-      if (newTheme) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
+      root.classList.toggle("dark", newTheme);
+      try {
+        localStorage.setItem("theme", newTheme ? "dark" : "light");
+      } catch {
+        /* storage unavailable */
       }
-      localStorage.setItem("theme", newTheme ? "dark" : "light");
+    };
+
+    // Turn CSS transitions off while the theme flips, so every colour changes
+    // at once instead of fading from the old value (see .theme-switching).
+    root.classList.add("theme-switching");
+    const finish = () => root.classList.remove("theme-switching");
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // No animation: switch instantly
+    if (
+      !document.startViewTransition ||
+      prefersReducedMotion ||
+      animationType === "none"
+    ) {
+      flushSync(applyTheme);
+      // Re-enable transitions only after the new colours have been painted
+      requestAnimationFrame(() => requestAnimationFrame(finish));
       return;
     }
 
-    // Wait for the DOM update to complete within the View Transition
-    await document.startViewTransition(() => {
-      flushSync(() => {
-        setIsDark(newTheme);
-        if (newTheme) {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-        localStorage.setItem("theme", newTheme ? "dark" : "light");
-      });
-    }).ready;
+    const transition = document.startViewTransition(() => {
+      flushSync(applyTheme);
+    });
+    transition.finished.then(finish, finish);
+
+    try {
+      await transition.ready;
+    } catch {
+      // Transition was skipped (e.g. rapid clicks): theme is already applied
+      finish();
+      return;
+    }
 
     // Calculate coordinates and dimensions for spatial animations
     const { top, left, width, height } =
@@ -219,6 +238,10 @@ export const ToggleTheme = ({
           @keyframes flip-in { from { transform: rotateY(90deg); opacity: 0; } to { transform: rotateY(0deg); opacity: 1; } }
         `;
         document.head.appendChild(styleElement);
+        transition.finished.then(
+          () => styleElement.remove(),
+          () => styleElement.remove()
+        );
         break;
 
       case "split-vertical":

@@ -3,6 +3,7 @@
 import AIChatbot from "@/components/Aichatbot";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import StickyCvButton from "@/components/StickyCvButton";
 import React, { useEffect, useState } from "react";
 
 function Provider({ children }: any) {
@@ -36,6 +37,7 @@ function Provider({ children }: any) {
       <Navbar />
       {children}
       <AIChatbot />
+      <StickyCvButton />
       <Footer />
     </>
   );

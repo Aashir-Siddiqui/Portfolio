@@ -14,11 +14,40 @@ import {
   FileText,
   Loader2,
 } from "lucide-react";
+import Image from "next/image";
 import ShinyText from "@/components/lightswind/shiny-text";
 import AnimatedButton from "@/components/AnimatedButton";
+import SectionHeader from "@/components/SectionHeader";
+import { SECTION_CONTAINER, SECTION_SPACING } from "@/lib/layout";
 import Link from "next/link";
 import toast, { Toaster } from "react-hot-toast";
-import { motion } from "motion/react";
+import { motion, MotionConfig, type Variants } from "motion/react";
+
+// Theme-aware WhatsApp icon: white on the light-theme button, dark on the dark-theme button
+function WhatsAppIcon({ size = 18 }: { size?: number }) {
+  return (
+    <>
+      <Image
+        src="/whatsapp-light.svg"
+        alt=""
+        width={size}
+        height={size}
+        aria-hidden="true"
+        unoptimized
+        className="theme-icon-light block"
+      />
+      <Image
+        src="/whatsapp-dark.svg"
+        alt=""
+        width={size}
+        height={size}
+        aria-hidden="true"
+        unoptimized
+        className="theme-icon-dark"
+      />
+    </>
+  );
+}
 
 // Social Links Data
 const socialLinks = [
@@ -66,6 +95,41 @@ const socialLinks = [
   },
 ];
 
+// Shared scroll-in animations (play once when the section enters the view)
+const container: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09 } },
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
+
+const cardContainer: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.16 } },
+};
+
+const cardItem: Variants = {
+  hidden: { opacity: 0, x: 40 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.65, ease: "easeOut" } },
+};
+
+const socialGrid: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.25 } },
+};
+
+const socialItem: Variants = {
+  hidden: { opacity: 0, scale: 0.6 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    transition: { type: "spring", stiffness: 380, damping: 22 },
+  },
+};
+
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
@@ -78,7 +142,7 @@ export default function ContactSection() {
 
   // Handle input changes
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData({
       ...formData,
@@ -91,7 +155,7 @@ export default function ContactSection() {
     const phoneNumber = "923362746653";
     const message = "Hi Aashir! I'd like to discuss a project with you.";
     const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-      message
+      message,
     )}`;
     window.open(whatsappURL, "_blank");
   };
@@ -187,7 +251,7 @@ export default function ContactSection() {
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Toast Container */}
       <Toaster
         position="top-center"
@@ -204,64 +268,35 @@ export default function ContactSection() {
 
       <section
         id="contact"
-        className="min-h-screen py-20 bg-background dark:bg-background"
+        className={`font-roobert bg-background ${SECTION_SPACING}`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="text-center mb-16">
-            {/* Badge */}
-            <div className="inline-flex items-center space-x-2 px-5 py-2.5 mb-8 relative group">
-              <div className="absolute inset-0 bg-surface/80 dark:bg-surface/80 rounded-full border backdrop-blur-xl border-border"></div>
-              <div className="relative flex items-center space-x-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                </span>
-                <ShinyText
-                  size="sm"
-                  weight="normal"
-                  speed={3}
-                  intensity={1}
-                  shineWidth={80}
-                  pauseOnHover={true}
-                  repeat="infinite"
-                  gradientType="linear"
-                  className="text-gray-light"
-                >
-                  Let's Connect
-                </ShinyText>
-              </div>
-            </div>
-
-            {/* Heading */}
-            <h2
-              className="text-4xl sm:text-5xl md:text-6xl font-semibold text-foreground dark:text-foreground leading-normal mb-6"
-              style={{ fontFamily: "var(--font-poppins)" }}
-            >
-              Get in Touch
-            </h2>
-
-            {/* Subheading */}
-            <p className="text-base sm:text-lg md:text-xl text-muted dark:text-muted max-w-2xl mx-auto">
-              Have a project in mind or want to collaborate? Feel free to reach
-              out. I'd love to hear from you!
-            </p>
-          </div>
+        <div className={SECTION_CONTAINER}>
+          <SectionHeader
+            title="Let's Build Something Remarkable"
+            description="Whether it's a full-stack product, an AI-powered workflow, or cloud infrastructure, tell me about your idea and I'll get back to you with a clear plan."
+          />
 
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Left Side - Contact Form */}
-            <div className="order-2 lg:order-1">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="order-2 lg:order-1 flex">
+              <motion.form
+                onSubmit={handleSubmit}
+                className="flex w-full flex-col gap-6"
+                variants={container}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.15 }}
+              >
                 {/* Name Field */}
-                <div>
+                <motion.div variants={item}>
                   <label
                     htmlFor="name"
                     className="block text-sm font-medium text-foreground dark:text-foreground mb-2"
                   >
                     Your Name
                   </label>
-                  <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted dark:text-muted" />
+                  <div className="group relative">
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted transition-colors duration-300 group-focus-within:text-primary" />
                     <input
                       type="text"
                       id="name"
@@ -273,18 +308,18 @@ export default function ContactSection() {
                       className="w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Email Field */}
-                <div>
+                <motion.div variants={item}>
                   <label
                     htmlFor="email"
                     className="block text-sm font-medium text-foreground dark:text-foreground mb-2"
                   >
                     Your Email
                   </label>
-                  <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted dark:text-muted" />
+                  <div className="group relative">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted transition-colors duration-300 group-focus-within:text-primary" />
                     <input
                       type="email"
                       id="email"
@@ -296,18 +331,18 @@ export default function ContactSection() {
                       className="w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Subject Field */}
-                <div>
+                <motion.div variants={item}>
                   <label
                     htmlFor="subject"
                     className="block text-sm font-medium text-foreground dark:text-foreground mb-2"
                   >
                     Subject
                   </label>
-                  <div className="relative">
-                    <FileText className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted dark:text-muted" />
+                  <div className="group relative">
+                    <FileText className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted transition-colors duration-300 group-focus-within:text-primary" />
                     <input
                       type="text"
                       id="subject"
@@ -319,18 +354,18 @@ export default function ContactSection() {
                       className="w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Message Field */}
-                <div>
+                <motion.div variants={item} className="flex flex-1 flex-col">
                   <label
                     htmlFor="message"
                     className="block text-sm font-medium text-foreground dark:text-foreground mb-2"
                   >
                     Message
                   </label>
-                  <div className="relative">
-                    <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-muted dark:text-muted" />
+                  <div className="group relative flex-1">
+                    <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-muted transition-colors duration-300 group-focus-within:text-primary" />
                     <textarea
                       id="message"
                       name="message"
@@ -339,16 +374,19 @@ export default function ContactSection() {
                       required
                       rows={5}
                       placeholder="Tell me about your project..."
-                      className="w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 resize-none"
+                      className="h-full min-h-[8.5rem] w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 resize-none"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Submit Button */}
-                <button
+                <motion.button
+                  variants={item}
+                  whileHover={{ scale: 1.015 }}
+                  whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={isLoading}
-                  className="w-full px-8 py-4 bg-primary hover:bg-primary-hover text-background dark:text-background rounded-xl font-semibold transition-all duration-300 transform disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full px-8 py-4 bg-primary hover:bg-primary-hover text-background dark:text-background rounded-xl font-semibold transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
                 >
                   {isLoading ? (
                     <>
@@ -373,14 +411,23 @@ export default function ContactSection() {
                       Send Message
                     </>
                   )}
-                </button>
-              </form>
+                </motion.button>
+              </motion.form>
             </div>
 
             {/* Right Side - Social Links & CTA */}
-            <div className="order-1 lg:order-2 space-y-8">
+            <motion.div
+              className="order-1 lg:order-2 flex flex-col gap-8"
+              variants={cardContainer}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.15 }}
+            >
               {/* Get in Touch via WhatsApp */}
-              <div className="bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-8">
+              <motion.div
+                variants={cardItem}
+                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-8 transition-colors duration-300 hover:border-primary/40"
+              >
                 <h3 className="text-2xl font-bold text-foreground dark:text-foreground mb-4">
                   Quick Response?
                 </h3>
@@ -391,16 +438,19 @@ export default function ContactSection() {
                 <AnimatedButton
                   label="Get in Touch on WhatsApp"
                   className="text-[12px] sm:text-lg"
-                  icon={MessageSquare}
-                  iconSize={18}
+                  icon={WhatsAppIcon}
+                  iconSize={20}
                   size="lg"
                   fullWidth
                   onClick={handleWhatsApp}
                 />
-              </div>
+              </motion.div>
 
               {/* Social Links */}
-              <div className="bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-8">
+              <motion.div
+                variants={cardItem}
+                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-8 transition-colors duration-300 hover:border-primary/40"
+              >
                 <h3 className="text-2xl font-bold text-foreground dark:text-foreground mb-4">
                   Connect with Me
                 </h3>
@@ -408,13 +458,21 @@ export default function ContactSection() {
                   Follow me on social media or check out my work on GitHub.
                 </p>
 
-                <div className="grid grid-cols-3 gap-4">
+                <motion.div
+                  className="grid grid-cols-3 gap-4"
+                  variants={socialGrid}
+                >
                   {socialLinks.map((social) => {
                     const Icon = social.icon;
                     return (
-                      <Link
+                      <motion.div
                         key={social.name}
-                        href={social.url}
+                        variants={socialItem}
+                        whileHover={{ y: -4 }}
+                        whileTap={{ scale: 0.94 }}
+                      >
+                        <Link
+                          href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`group relative flex items-center justify-center p-4 bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 rounded-xl transition-all duration-300 ${social.bgColor} ${social.color}`}
@@ -427,34 +485,15 @@ export default function ContactSection() {
                           {social.name}
                         </span>
                       </Link>
+                      </motion.div>
                     );
                   })}
-                </div>
-              </div>
-
-              {/* Additional Info */}
-              <div className="bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-8">
-                <h3 className="text-xl font-bold text-foreground dark:text-foreground mb-4">
-                  📧 Direct Email
-                </h3>
-                <Link
-                  href="mailto:aashirsiddiqui217@gmail.com"
-                  className="text-primary dark:text-primary hover:underline font-medium"
-                >
-                  aashirsiddiqui217@gmail.com
-                </Link>
-
-                <h3 className="text-xl font-bold text-foreground dark:text-foreground mb-4 mt-6">
-                  ⏰ Response Time
-                </h3>
-                <p className="text-muted dark:text-muted text-sm">
-                  I typically respond within 24-48 hours during business days.
-                </p>
-              </div>
-            </div>
+                </motion.div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
-    </>
+    </MotionConfig>
   );
 }

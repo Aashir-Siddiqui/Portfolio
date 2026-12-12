@@ -16,10 +16,28 @@ import {
   ExternalLink,
   ChevronDown,
 } from "lucide-react";
-import logo from "../../public/logo.png";
+import logo from "../../public/logo.svg";
 import Link from "next/link";
 import ShinyText from "./lightswind/shiny-text";
 import AnimatedButton from "./AnimatedButton";
+import { servicesData } from "@/lib/data";
+import { SECTION_CONTAINER } from "@/lib/layout";
+import { motion, MotionConfig, type Variants } from "framer-motion";
+
+// Columns rise one after another, then their links follow
+const stagger: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12 } },
+};
+
+const rise: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.05 },
+  },
+};
 
 // Types
 interface NavigationLink {
@@ -62,13 +80,11 @@ const navigationLinks: {
     { name: "FAQ", href: "#faq" },
     { name: "Contact", href: "#contact" },
   ],
-  services: [
-    { name: "Frontend Development", href: "#services" },
-    { name: "Backend Development", href: "#services" },
-    { name: "Full-Stack Solutions", href: "#services" },
-    { name: "API Development", href: "#services" },
-    { name: "UI/UX Design", href: "#services" },
-  ],
+  // Kept in sync with the Services section (single source: servicesData)
+  services: servicesData.services.map((service) => ({
+    name: service.title,
+    href: "#services",
+  })),
   resources: [
     { name: "Blog", href: "#" },
     { name: "Case Studies", href: "#" },
@@ -198,7 +214,17 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-background dark:bg-background border-t border-border/50 dark:border-border/50">
+    <MotionConfig reducedMotion="user">
+    <footer className="font-roobert relative bg-background dark:bg-background border-t border-border/50 dark:border-border/50">
+      {/* Accent line that draws out from the centre */}
+      <motion.span
+        aria-hidden="true"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary to-transparent"
+      />
       {/* Scroll to Top Button */}
       <button
         onClick={scrollToTop}
@@ -208,20 +234,23 @@ export default function Footer() {
         <ArrowUp className="w-5 h-5" />
       </button>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={SECTION_CONTAINER}>
         {/* Main Footer Content */}
         <div className="py-12 lg:py-16">
           {/* Desktop Grid Layout */}
-          <div className="hidden lg:grid lg:grid-cols-4 gap-8 lg:gap-12">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            className="hidden lg:grid lg:grid-cols-[1.5fr_1fr_1.3fr_auto] gap-8 lg:gap-12"
+          >
             {/* Column 1 - Brand & Description */}
-            <div className="lg:col-span-1 space-y-6">
+            <motion.div variants={rise} className="space-y-6">
               <div className="flex items-center space-x-2">
                 <Image src={logo} alt="Logo" width={40} height={40} />
-                <span
-                  className="text-xl font-bold text-foreground dark:text-foreground"
-                  style={{ fontFamily: "var(--font-roboto)" }}
-                >
-                  Aashir Siddiqui
+                <span className="text-xl font-bold text-foreground dark:text-foreground">
+                  aashir siddiqui
                 </span>
               </div>
 
@@ -239,7 +268,7 @@ export default function Footer() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-10 h-10 rounded-lg bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
+                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
                       aria-label={social.name}
                     >
                       <Icon className="w-4 h-4" />
@@ -247,16 +276,16 @@ export default function Footer() {
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
 
             {/* Column 2 - Quick Links */}
-            <div>
+            <motion.div variants={rise}>
               <h3 className="text-lg font-semibold text-foreground dark:text-foreground mb-4">
                 Quick Links
               </h3>
               <ul className="space-y-3">
                 {navigationLinks.main.map((link) => (
-                  <li key={link.name}>
+                  <motion.li variants={rise} key={link.name}>
                     <button
                       onClick={() => scrollToSection(link.href)}
                       className="text-sm text-muted dark:text-muted hover:text-foreground dark:hover:text-foreground transition-colors duration-300 cursor-pointer flex items-center group"
@@ -264,19 +293,19 @@ export default function Footer() {
                       <span className="w-0 group-hover:w-2 h-0.5 bg-foreground transition-all duration-300 mr-0 group-hover:mr-2"></span>
                       {link.name}
                     </button>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
 
             {/* Column 3 - Services */}
-            <div>
+            <motion.div variants={rise}>
               <h3 className="text-lg font-semibold text-foreground dark:text-foreground mb-4">
                 Services
               </h3>
               <ul className="space-y-3">
                 {navigationLinks.services.map((link) => (
-                  <li key={link.name}>
+                  <motion.li variants={rise} key={link.name}>
                     <button
                       onClick={() => scrollToSection(link.href)}
                       className="text-sm text-muted dark:text-muted hover:text-foreground dark:hover:text-foreground transition-colors duration-300 cursor-pointer flex items-center group"
@@ -284,13 +313,13 @@ export default function Footer() {
                       <span className="w-0 group-hover:w-2 h-0.5 bg-foreground transition-all duration-300 mr-0 group-hover:mr-2"></span>
                       {link.name}
                     </button>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
 
             {/* Column 4 - Contact Info */}
-            <div>
+            <motion.div variants={rise}>
               <h3 className="text-lg font-semibold text-foreground dark:text-foreground mb-4">
                 Get in Touch
               </h3>
@@ -320,20 +349,23 @@ export default function Footer() {
                   onClick={() => scrollToSection("#contact")}
                 />
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Mobile Accordion Layout */}
-          <div className="lg:hidden space-y-6">
+          <motion.div
+            variants={rise}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            className="lg:hidden space-y-6"
+          >
             {/* Brand Section - Always Visible on Mobile */}
             <div className="space-y-6 pb-6 border-b border-border/30 dark:border-border/30">
               <div className="flex items-center space-x-2">
                 <Image src={logo} alt="Logo" width={36} height={36} />
-                <span
-                  className="text-lg font-bold text-foreground dark:text-foreground"
-                  style={{ fontFamily: "var(--font-roboto)" }}
-                >
-                  Aashir Siddiqui
+                <span className="text-lg font-bold text-foreground dark:text-foreground">
+                  aashir siddiqui
                 </span>
               </div>
 
@@ -351,7 +383,7 @@ export default function Footer() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-10 h-10 rounded-lg bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
+                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
                       aria-label={social.name}
                     >
                       <Icon className="w-4 h-4" />
@@ -429,30 +461,25 @@ export default function Footer() {
                 </div>
               </AccordionSection>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom Bar */}
         <div className="border-t-0 lg:border-t border-border/30 dark:border-border/30 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-sm text-muted dark:text-muted text-center md:text-left">
-              <p className="flex items-center justify-center md:justify-start gap-1">
-                © {new Date().getFullYear()} Developed by{" "}
-                <ShinyText
-                  size="sm"
-                  weight="normal"
-                  speed={3}
-                  intensity={1}
-                  shineWidth={80}
-                  pauseOnHover={true}
-                  repeat="infinite"
-                  gradientType="linear"
-                  className="text-gray-light"
-                >
-                  Aashir Siddiqui
-                </ShinyText>
-              </p>
-            </div>
+          <div className="flex justify-center text-center">
+            <ShinyText
+              size="sm"
+              weight="normal"
+              speed={3}
+              intensity={1}
+              shineWidth={80}
+              pauseOnHover={true}
+              repeat="infinite"
+              gradientType="linear"
+              className="text-gray-light !text-center mt-2 text-sm"
+            >
+              Developed By Aashir Siddiqui
+            </ShinyText>
           </div>
         </div>
       </div>
@@ -460,5 +487,6 @@ export default function Footer() {
       {/* Background Gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-surface/20 to-transparent pointer-events-none"></div>
     </footer>
+    </MotionConfig>
   );
 }

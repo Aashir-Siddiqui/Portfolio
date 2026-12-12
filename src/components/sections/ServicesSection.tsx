@@ -1,157 +1,146 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { servicesData } from "@/lib/data";
+import { SECTION_CONTAINER, SECTION_SPACING } from "@/lib/layout";
+import SectionHeader from "@/components/SectionHeader";
 import {
-  Layout,
-  Server,
-  Database,
-  Cloud,
-  Settings,
-  Palette,
-  CheckCircle2,
+  Bot,
+  Layers,
+  CloudCog,
+  CodeXml,
+  Check,
+  type LucideIcon,
 } from "lucide-react";
-import { useState } from "react";
-import ShinyText from "../lightswind/shiny-text";
+import { motion, MotionConfig, type Variants } from "framer-motion";
 
-const iconMap = {
-  layout: Layout,
-  server: Server,
-  database: Database,
-  cloud: Cloud,
-  settings: Settings,
-  palette: Palette,
+const iconMap: Record<string, LucideIcon> = {
+  "full-stack": CodeXml,
+  "ai-automation": Bot,
+  "saas-paas": Layers,
+  "devops-cloud": CloudCog,
+};
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// The card rises first, then its icon, text and points follow one by one
+const card: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: EASE, staggerChildren: 0.08, delayChildren: 0.2 },
+  },
+};
+
+const rise: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
+};
+
+const pop: Variants = {
+  hidden: { scale: 0, rotate: -45 },
+  show: { scale: 1, rotate: 0, transition: { type: "spring", stiffness: 280, damping: 18 } },
+};
+
+const line: Variants = {
+  hidden: { scaleX: 0 },
+  show: { scaleX: 1, transition: { duration: 0.9, ease: EASE } },
 };
 
 export default function ServicesSection() {
   return (
-    <section
-      id="services"
-      className="min-h-screen py-20 bg-background dark:bg-background"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center space-x-2 px-5 py-2.5 mb-8 relative group">
-            {/* Glassy Background */}
-            <div className="absolute inset-0 bg-surface/80 dark:bg-surface/80 rounded-full border backdrop-blur-xl border-border"></div>
+    <MotionConfig reducedMotion="user">
+      <section
+        id="services"
+        className={`font-roobert bg-background ${SECTION_SPACING}`}
+      >
+        <div className={SECTION_CONTAINER}>
+          <SectionHeader
+            title={servicesData.heading}
+            description={servicesData.subHeading}
+          />
 
-            {/* Content */}
-            <div className="relative flex items-center space-x-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-              </span>
-
-              <ShinyText
-                size="sm"
-                weight="normal"
-                speed={3}
-                intensity={1}
-                shineWidth={80}
-                pauseOnHover={true}
-                repeat="infinite"
-                gradientType="linear"
-                className="text-gray-light"
-              >
-                What I Offer
-              </ShinyText>
-            </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+            {servicesData.services.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
           </div>
-
-          <h2
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-6 font-semibold text-foreground dark:text-foreground leading-normal"
-            style={{ fontFamily: "var(--font-poppins)" }}
-          >
-            {servicesData.heading}
-          </h2>
-          <p className="text-base sm:text-lg md:text-xl text-muted dark:text-muted max-w-3xl mx-auto leading-relaxed">
-            {servicesData.subHeading}
-          </p>
         </div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {servicesData.services.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} />
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
+}
+
+// Spotlight position is stored in CSS variables, so moving the mouse never re-renders
+function trackMouse(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - rect.top}px`);
 }
 
 function ServiceCard({
   service,
-  index,
 }: {
-  service: (typeof servicesData.services)[0];
-  index: number;
+  service: (typeof servicesData.services)[number];
 }) {
-  const [isHovered, setIsHovered] = useState(false);
-  const Icon = iconMap[service.icon as keyof typeof iconMap];
+  const Icon = iconMap[service.id] ?? CodeXml;
 
   return (
-    <div
-      className="group relative h-full bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-6 lg:p-8 transition-all duration-500 hover:border-primary/50 dark:hover:border-primary/50"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{
-        animationDelay: `${index * 100}ms`,
-      }}
+    <motion.article
+      variants={card}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.25 }}
+      onMouseMove={trackMouse}
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/50 bg-surface/40 p-6 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-surface/70 sm:p-7 lg:p-8"
     >
-      {/* <div className="space-y-4"> */}
-      {/* Icon Container */}
-      <div className="relative mb-6">
-        {/* Icon */}
-        <div className="relative w-16 h-16 bg-gradient-to-br from-primary/20 to-primary/5 dark:from-primary/20 dark:to-primary/5 rounded-2xl flex items-center justify-center border border-primary/20 dark:border-primary/20 group-hover:scale-110 transition-all duration-500">
-          <Icon
-            className="w-8 h-8 text-primary dark:text-primary"
-            strokeWidth={1.5}
-          />
-        </div>
-      </div>
+      <motion.span
+        aria-hidden="true"
+        variants={line}
+        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-primary/70"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(320px_circle_at_var(--x)_var(--y),color-mix(in_srgb,var(--primary)_12%,transparent),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
 
-      {/* Title */}
-      <h3 className="text-xl lg:text-2xl font-bold text-foreground dark:text-foreground mb-3 group-hover:text-primary dark:group-hover:text-primary transition-colors duration-300">
+      <motion.div
+        variants={pop}
+        className="relative mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-background"
+      >
+        <Icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
+      </motion.div>
+
+      <motion.h3
+        variants={rise}
+        className="relative mb-3 text-xl font-semibold leading-snug tracking-tight text-foreground sm:text-2xl"
+      >
         {service.title}
-      </h3>
+      </motion.h3>
 
-      {/* Description */}
-      <p className="text-sm lg:text-base text-muted dark:text-muted mb-6 leading-relaxed">
+      <motion.p
+        variants={rise}
+        className="relative mb-6 text-sm leading-relaxed text-muted sm:text-[15px]"
+      >
         {service.description}
-      </p>
+      </motion.p>
 
-      {/* Points List */}
-      <ul className="space-y-3">
-        {service.points.map((point, idx) => (
-          <li
-            key={idx}
-            className="flex items-start gap-3 text-sm text-foreground/80 dark:text-foreground/80 group/item"
-            style={{
-              animationDelay: `${idx * 50}ms`,
-            }}
+      {/* Points (pinned to the bottom so every card lines up) */}
+      <ul className="relative mt-auto space-y-3">
+        {service.points.map((point) => (
+          <motion.li
+            key={point}
+            variants={rise}
+            className="flex items-start gap-3 text-sm text-foreground/85"
           >
-            <CheckCircle2
-              className="w-4 h-4 text-primary dark:text-primary mt-0.5 flex-shrink-0 group-hover/item:scale-110 transition-transform duration-300"
-              strokeWidth={2}
-            />
-            <span className="group-hover/item:text-foreground dark:group-hover/item:text-foreground transition-colors duration-300">
-              {point}
+            <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary text-background">
+              <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
             </span>
-          </li>
+            <span className="leading-snug">{point}</span>
+          </motion.li>
         ))}
       </ul>
-
-      {/* Shine Effect */}
-      <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-foreground/5 to-transparent"></div>
-      </div>
-
-      {/* Card Number */}
-      <div className="absolute top-6 right-6 text-6xl font-bold text-foreground/5 dark:text-foreground/5 group-hover:text-primary/10 dark:group-hover:text-primary/10 transition-colors duration-500 select-none">
-        0{index + 1}
-      </div>
-      {/* </div> */}
-    </div>
+    </motion.article>
   );
 }

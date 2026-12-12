@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Full Stack Development</title>
+  <desc id="desc">A polished web interface connects through an API to application services and data.</desc>
+  <style>
+    .line{stroke:#c9c8c1;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .muted{stroke:#6e7474;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+    .accent{stroke:#8fd5dd;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .flow{stroke-dasharray:3 7;animation:flow 4.8s linear infinite}
+    .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.5s ease-in-out infinite}
+    .delay{animation-delay:1.3s}
+    @keyframes flow{to{stroke-dashoffset:-40}}
+    @keyframes pulse{0%,100%{opacity:.4;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+  </style>
+  <g class="line">
+    <rect x="12" y="39" width="43" height="42" rx="5"/>
+    <path d="M12 50h43"/>
+    <circle cx="19" cy="45" r="1.4" fill="#8fd5dd"/>
+    <circle cx="25" cy="45" r="1.4" fill="#6e7474"/>
+    <path class="muted" d="M21 59h25m-25 7h18m-18 7h22"/>
+    <path d="m91 41 19 11v22l-19 11-19-11V52z"/>
+    <rect x="126" y="43" width="29" height="18" rx="3"/>
+    <rect x="126" y="68" width="29" height="18" rx="3"/>
+    <path class="muted" d="M132 49h17m-17 6h11m-11 19h17m-17 6h11"/>
+    <ellipse cx="178" cy="47" rx="11" ry="5"/>
+    <path d="M167 47v31c0 3 5 5 11 5s11-2 11-5V47"/>
+    <ellipse cx="178" cy="78" rx="11" ry="5"/>
+    <path class="muted" d="M167 58c0 3 5 5 11 5s11-2 11-5m-22 10c0 3 5 5 11 5s11-2 11-5"/>
+  </g>
+  <g class="muted">
+    <path d="M55 60h17m38 0h16m29 0h12"/>
+  </g>
+  <path class="accent flow" d="M55 60h17m38 0h16m29 0h12"/>
+  <circle class="accent pulse" cx="91" cy="63" r="3" fill="#8fd5dd"/>
+  <circle class="accent pulse delay" cx="141" cy="64" r="2.2" fill="#8fd5dd"/>
+</svg>

@@ -1,151 +1,164 @@
 "use client";
 
+import ScrollReveal from "@/components/lightswind/scroll-reveal";
 import { aboutData } from "@/lib/data";
+import { SECTION_CONTAINER } from "@/lib/layout";
 import Image from "next/image";
-import { Check, SendHorizontal } from "lucide-react";
-import AnimatedButton from "../AnimatedButton";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 
-export default function AboutSection() {
-  const handleWhatsAppContact = () => {
-    const phoneNumber = "923362746653";
-    const message =
-      "Hi Aashir! I'm interested in discussing a project with you.";
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappURL, "_blank");
-  };
+const iconPhrases = [
+  { phrase: "clear strategy,", src: "/about/bullseye.svg" },
+  { phrase: "thoughtful design,", src: "/about/bulb.svg" },
+  { phrase: "support the people who use them.", src: "/about/loudspeaker.svg" },
+  { phrase: "as they grow.", src: "/about/seedling.svg" },
+  { phrase: "lasting impact.", src: "/about/impact.svg" },
+];
+
+const countWords = (text: string) => text.split(/\s+/).filter(Boolean).length;
+
+// Scroll-linked, plays once as the text around the icon is revealed:
+// the icon first swings a little to the opposite side while growing, then
+// settles into a slightly larger, tilted pose.
+//   direction -1 → ends with its LEFT side down (tilted left)
+//   direction  1 → ends with its RIGHT side down (tilted right)
+// Directions alternate icon by icon.
+const SWING_DEG = 16;
+const FINAL_TILT_DEG = 12;
+const PEAK_SCALE = 1.4;
+const FINAL_SCALE = 1.15;
+
+function AboutIcon({
+  src,
+  direction,
+  progress,
+  start,
+  end,
+}: {
+  src: string;
+  direction: 1 | -1;
+  progress: MotionValue<number>;
+  start: number;
+  end: number;
+}) {
+  const reduceMotion = useReducedMotion();
+  const smooth = useSpring(progress, {
+    damping: 32,
+    stiffness: 140,
+    mass: 0.6,
+  });
+
+  const peak = start + (end - start) * 0.45;
+  const range = [start, peak, end];
+
+  const rotate = useTransform(
+    smooth,
+    range,
+    reduceMotion ? [0, 0, 0] : [0, -direction * SWING_DEG, direction * FINAL_TILT_DEG]
+  );
+  const scale = useTransform(
+    smooth,
+    range,
+    reduceMotion ? [1, 1, 1] : [1, PEAK_SCALE, FINAL_SCALE]
+  );
 
   return (
-    <div
-      id="about"
-      className="min-h-screen bg-background dark:bg-background py-20 px-4"
+    <motion.span
+      aria-hidden="true"
+      style={{ rotate, scale }}
+      className="mx-2 inline-flex h-7 w-7 translate-y-1 items-center justify-center rounded-lg border border-border bg-surface will-change-transform sm:mx-2.5 sm:h-8 sm:w-8"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Page Header */}
-        <div className="text-center mb-16">
-          <div className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-6">
-            <span
-              className="font-semibold text-foreground dark:text-foreground leading-normal"
-              style={{ fontFamily: "var(--font-poppins)" }}
-            >
-              About Me
-            </span>
-          </div>
-          <p className="text-base sm:text-lg md:text-xl text-muted dark:text-muted max-w-3xl mx-auto">
-            {aboutData.tagline}
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-start mb-20">
-          {/* Left Column - Image */}
-          <div className="relative">
-            <div className="relative rounded-3xl overflow-hidden bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 shadow-2xl">
-              <Image
-                src="/aboutImage.jpeg"
-                alt={aboutData.intro.name}
-                width={600}
-                height={700}
-                className="w-full h-auto object-cover"
-                priority
-              />
-
-              {/* Name Badge at Bottom */}
-              {/* <div className="absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-6">
-                <div className="bg-surface/90 dark:bg-surface/90 backdrop-blur-xl rounded-2xl p-4 md:p-6 border border-border/50 dark:border-border/50">
-                  <h2 className="text-xl md:text-3xl font-bold text-foreground dark:text-foreground mb-2">
-                    {aboutData.intro.name}
-                  </h2>
-                  <p className="text-sm md:text-xl text-primary dark:text-primary font-light">
-                    {aboutData.intro.role}
-                  </p>
-                </div>
-              </div> */}
-            </div>
-          </div>
-
-          {/* Right Column - About Content & Specializations */}
-          <div className="space-y-4">
-            {/* Introduction */}
-            <div>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 text-foreground dark:text-foreground">
-                Hi, I'm{" "}
-                <span className="text-primary dark:text-primary">
-                  {aboutData.intro.name.split(" ")[0]}
-                </span>
-                {" — "}
-                <span className="text-primary dark:text-primary">
-                  Developer{" "}
-                </span>
-                &{" "}
-                <span className="text-primary dark:text-primary">
-                  Creative Engineer
-                </span>
-              </h3>
-
-              {/* Description Paragraphs */}
-              <div className="space-y-4 text-muted dark:text-muted text-sm sm:text-base leading-relaxed">
-                {aboutData.intro.description.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-
-            {/* Specializations - 2 Column Grid */}
-            <div className="pt-8">
-              <h4 className="text-xl md:text-2xl font-bold mb-6 text-foreground dark:text-foreground">
-                I specialize in:
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-                {aboutData.specializations.map((spec, index) => (
-                  <div key={index} className="flex items-start gap-3 group">
-                    {/* Check Icon */}
-                    <Check
-                      className="w-5 h-5 text-primary dark:text-primary flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300"
-                      strokeWidth={2.5}
-                    />
-
-                    {/* Specialization Text */}
-                    <span className="text-sm text-foreground dark:text-foreground font-normal group-hover:text-primary dark:group-hover:text-primary transition-colors duration-300">
-                      {spec}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <AnimatedButton
-                label="Hire Now"
-                icon={hireIcon}
-                iconSize={18}
-                size="lg"
-                onClick={handleWhatsAppContact}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      <Image src={src} alt="" width={20} height={20} />
+    </motion.span>
   );
 }
 
-export const hireIcon = () => {
+function renderAboutCopy(copy: string, progress: MotionValue<number>) {
+  const phrasePattern =
+    /(clear strategy,|thoughtful design,|support the people who use them\.|as they grow\.|lasting impact\.)/g;
+
+  const parts = copy.split(phrasePattern);
+
+  // ScrollReveal reveals word by word (every icon counts as one word), so the
+  // same word index tells us when each icon's text is reached while scrolling.
+  const iconCount = parts.filter((part) =>
+    iconPhrases.some((item) => item.phrase === part)
+  ).length;
+  const totalWords =
+    parts.reduce((sum, part) => sum + countWords(part), 0) + iconCount;
+
+  let wordIndex = 0;
+
+  return parts.map((part, index) => {
+    const iconIndex = iconPhrases.findIndex((item) => item.phrase === part);
+    const match = iconPhrases[iconIndex];
+
+    wordIndex += countWords(part);
+
+    if (!match) {
+      return part;
+    }
+
+    // The icon sits right after the last word of its phrase
+    const reachedAt = wordIndex / totalWords;
+    wordIndex += 1;
+
+    const end = Math.min(reachedAt + 0.1, 1);
+    const start = Math.min(reachedAt, end - 0.05);
+
+    return [
+      part,
+      <AboutIcon
+        key={"about-icon-" + index}
+        src={match.src}
+        direction={iconIndex % 2 === 0 ? -1 : 1}
+        progress={progress}
+        start={start}
+        end={end}
+      />,
+    ];
+  });
+}
+
+export default function AboutSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end 105%"],
+  });
+
   return (
-    <motion.div
-      animate={{
-        x: [0, 4, 0],
-      }}
-      transition={{
-        duration: 1.5,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
+    <section
+      ref={sectionRef}
+      id="about"
+      aria-label="About me"
+      className="font-roobert relative h-[220svh] bg-background"
     >
-      <SendHorizontal />
-    </motion.div>
+      <div className="sticky top-0 flex h-svh items-center bg-background py-5">
+        <ScrollReveal
+          scrollProgress={scrollYProgress}
+          containerClassName={SECTION_CONTAINER}
+          textClassName="font-normal leading-[1.7] tracking-normal text-foreground/85"
+          enableBlur
+          baseOpacity={0.12}
+          baseRotation={0}
+          blurStrength={2}
+          threshold={0}
+          springConfig={{ damping: 32, stiffness: 140, mass: 0.6 }}
+          size="md"
+          align="center"
+          variant="default"
+        >
+          {renderAboutCopy(aboutData.intro.description.join(" "), scrollYProgress)}
+        </ScrollReveal>
+      </div>
+    </section>
   );
-};
+}

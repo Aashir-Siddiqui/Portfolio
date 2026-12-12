@@ -3,9 +3,11 @@
 import React, { useState, useEffect } from "react";
 import { Contact } from "lucide-react";
 import Image from "next/image";
-import logo from "../../public/logo.png";
+import { motion } from "framer-motion";
+import logo from "../../public/logo.svg";
 import { ToggleTheme } from "../components/lightswind/toggle-theme";
 import AnimatedButton from "./AnimatedButton";
+import { SECTION_CONTAINER } from "@/lib/layout";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -47,7 +49,8 @@ export default function Navbar() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -70,26 +73,25 @@ export default function Navbar() {
   };
 
   return (
-    <nav
-      className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-        scrolled
-          ? "top-2 w-[95%] lg:w-[90%] xl:w-[85%] max-w-7xl"
-          : "top-0 w-full max-w-7xl"
+    <motion.nav
+      initial={{ y: -90, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className={`font-roobert fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        scrolled ? "pt-2" : "pt-0"
       }`}
-      style={{
-        willChange: "transform, width, top",
-      }}
     >
-      <div
-        className={`relative transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-          scrolled
-            ? "rounded-2xl border bg-background/80 dark:bg-background/80 backdrop-blur-xl"
-            : "bg-transparent rounded-none border-0"
-        } border-border`}
-      >
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Same container as every section: the bar never gets wider than the content */}
+      <div className={SECTION_CONTAINER}>
+        <div
+          className={`rounded-full ring-1 ring-inset transition-[background-color,box-shadow,padding,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled
+              ? "ring-border bg-background/80 backdrop-blur-xl shadow-lg px-3 sm:px-4"
+              : "ring-transparent bg-transparent backdrop-blur-none shadow-none px-0"
+          }`}
+        >
           <div
-            className={`flex justify-between items-center transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+            className={`flex justify-between items-center transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               scrolled ? "h-16" : "h-20"
             }`}
           >
@@ -98,58 +100,38 @@ export default function Navbar() {
               className="flex items-center group focus:outline-none space-x-1 cursor-pointer"
             >
               <div
-                className={`transition-all duration-500 ease-out group-hover:scale-105 ${
-                  scrolled ? "w-10 h-10" : "w-12 h-12"
+                className={`w-11 h-11 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  scrolled ? "scale-90" : "scale-100"
                 }`}
               >
-                <Image
-                  src={logo}
-                  alt="logo"
-                  width={scrolled ? 40 : 44}
-                  height={scrolled ? 40 : 44}
-                />
+                <Image src={logo} alt="logo" width={44} height={44} />
               </div>
-              <span
-                className={`font-bold transition-all duration-500 ${
-                  scrolled ? "text-lg" : "text-xl"
-                } text-foreground`}
-                style={{ fontFamily: "var(--font-roboto)" }}
-              >
+              <span className="font-bold text-xl text-foreground">
                 aashir
               </span>
             </button>
 
             <div className="hidden md:flex items-center space-x-1">
-              {navLinks.map((link, index) => (
+              {navLinks.map((link) => (
                 <button
                   key={link.name}
                   onClick={() => scrollToSection(link.href)}
-                  className={`relative cursor-pointer px-4 py-2 rounded-xl font-medium transition-all duration-300 transform hover:scale-105 group ${
+                  className={`relative cursor-pointer px-2 lg:px-4 py-2 rounded-full text-sm lg:text-base font-medium transition-colors duration-300 ${
                     activeSection === link.href
                       ? "text-foreground"
                       : "text-muted hover:text-foreground"
                   }`}
-                  style={{
-                    transitionDelay: `${index * 30}ms`,
-                  }}
                 >
-                  <span
-                    className={`absolute inset-0 rounded-xl transition-all duration-300 ${
-                      activeSection === link.href
-                        ? "scale-100 bg-surface/70"
-                        : "scale-0 group-hover:scale-100 bg-surface/70"
-                    }`}
-                  />
+                  {/* One pill that glides from link to link */}
+                  {activeSection === link.href && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 rounded-full bg-surface"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
 
                   <span className="relative">{link.name}</span>
-
-                  <span
-                    className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-primary transition-all duration-300 rounded-full ${
-                      activeSection === link.href
-                        ? "w-3/4"
-                        : "w-0 group-hover:w-3/4"
-                    }`}
-                  />
                 </button>
               ))}
             </div>
@@ -158,7 +140,7 @@ export default function Navbar() {
               <ToggleTheme
                 animationType="circle-spread"
                 duration={500}
-                className="p-2.5 rounded-xl transition-all duration-300 cursor-pointer transform hover:scale-110 text-muted hover:text-foreground hover:bg-surface/70"
+                className="p-2.5 rounded-full transition-all duration-300 cursor-pointer transform hover:scale-110 text-muted hover:text-foreground hover:bg-surface/70"
               />
 
               <AnimatedButton
@@ -196,11 +178,11 @@ export default function Navbar() {
         </div>
 
         <div
-          className={`md:hidden absolute left-0 right-0 top-full mt-2 mx-2 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+          className={`md:hidden absolute left-4 right-4 sm:left-6 sm:right-6 top-full mt-2 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
             mobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="rounded-2xl border border-border bg-background/99 dark:bg-background/99 backdrop-blur-xl px-4 py-4 space-y-1 shadow-lg">
+          <div className="rounded-3xl border border-border bg-background/99 dark:bg-background/99 backdrop-blur-xl px-4 py-4 space-y-1 shadow-lg">
             {navLinks.map((link, index) => (
               <button
                 key={link.name}
@@ -236,7 +218,7 @@ export default function Navbar() {
                 <ToggleTheme
                   animationType="circle-spread"
                   duration={500}
-                  className="p-3 rounded-xl transition-all duration-300 transform hover:scale-105 text-muted hover:text-foreground"
+                  className="p-3 rounded-full transition-all duration-300 transform hover:scale-105 text-muted hover:text-foreground"
                 />
               </div>
               <AnimatedButton
@@ -250,6 +232,6 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-    </nav>
+    </motion.nav>
   );
 }

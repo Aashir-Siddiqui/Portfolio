@@ -48,7 +48,7 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   };
 
   const baseClasses = cn(
-    "relative flex items-center justify-center space-x-2 rounded-lg font-semibold overflow-hidden group transition-all duration-500 transform cursor-pointer",
+    "relative flex items-center justify-center space-x-2 rounded-full font-semibold overflow-hidden group transition-all duration-500 transform cursor-pointer",
     sizeClasses[size],
     variantClasses[variant],
     fullWidth ? "w-full" : "",

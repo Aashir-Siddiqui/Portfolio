@@ -1,148 +1,113 @@
 "use client";
 
-import ShinyText from "@/components/lightswind/shiny-text";
-import AnimatedButton from "../AnimatedButton";
-import { MessageSquare } from "lucide-react";
-import { Download } from "../lightswind/Download";
 import Image from "next/image";
+import { motion, MotionConfig, type Variants } from "framer-motion";
+import ShinyText from "../lightswind/shiny-text";
+import { SECTION_CONTAINER } from "@/lib/layout";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Two short lines; the last part of each is highlighted
+const headline = [
+  { plain: ["Platforms", "that"], accent: "scale." },
+  { plain: ["Agents", "that"], accent: "think." },
+];
+
+const container: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.11, delayChildren: 0.2 } },
+};
+
+// Each word rises out of its own mask
+const word: Variants = {
+  hidden: { y: "115%", rotate: 4 },
+  show: { y: "0%", rotate: 0, transition: { duration: 0.9, ease: EASE } },
+};
+
+function Word({ children, accent }: { children: string; accent?: boolean }) {
+  return (
+    <span className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
+      <motion.span
+        variants={word}
+        className={`inline-block origin-bottom-left ${
+          accent ? "font-semibold text-primary" : ""
+        }`}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
 
 export default function HeroSection() {
-  const handleDownloadCV = () => {
-    // Option 1: Direct download from public folder
-    const link = document.createElement("a");
-    link.href = "/cv/Aashir-Siddiqui-CV.pdf";
-    link.download = "Aashir-Siddiqui-CV.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    // Option 2: Open in new tab (user khud download kar sakta hai)
-    // window.open("/cv/Aashir-Siddiqui-CV.pdf", "_blank");
-  };
-
-  // WhatsApp Contact Function
-  const handleWhatsAppContact = () => {
-    const phoneNumber = "923362746653";
-    const message =
-      "Hi Aashir! I'm interested in discussing a project with you.";
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappURL, "_blank");
-  };
-
   return (
-    <div
-      id="home"
-      className="relative min-h-screen overflow-hidden bg-background transition-colors duration-300"
-    >
-      {/* Background Image - Completely hidden in Light Mode, Visible in Dark Mode */}
-      <div className="hero-bg-container absolute inset-0 w-full h-full overflow-hidden">
-        <Image
-          src="/hero.png"
-          alt="Hero Background"
-          fill
-          priority
-          className="hero-image object-cover object-top pointer-events-none transition-opacity duration-500"
-          style={{ objectPosition: "top center" }}
-        />
+    <MotionConfig reducedMotion="user">
+      <div
+        id="home"
+        className="font-roobert relative min-h-screen overflow-hidden bg-background transition-colors duration-300"
+      >
+        {/* Background Image - Completely hidden in Light Mode, Visible in Dark Mode */}
+        <div className="hero-bg-container absolute inset-0 w-full h-full overflow-hidden">
+          <Image
+            src="/hero.png"
+            alt="Hero Background"
+            fill
+            priority
+            className="hero-image object-cover object-top pointer-events-none transition-opacity duration-500"
+          />
 
-        {/* Gradient Overlays - Only visible in dark mode */}
-        {/* Top gradient for navbar area */}
-        {/* <div className="hero-gradient absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background to-transparent transition-opacity duration-500"></div> */}
+          {/* Bottom gradient to hide any visible line */}
+          <div className="hero-gradient absolute inset-x-0 -bottom-1 h-80 bg-gradient-to-t from-background via-background/80 to-transparent transition-opacity duration-500"></div>
 
-        {/* Bottom gradient to hide any visible line */}
-        <div className="hero-gradient absolute inset-x-0 -bottom-1 h-80 bg-gradient-to-t from-background via-background/80 to-transparent transition-opacity duration-500"></div>
-
-        {/* Overall subtle gradient for better blending */}
-        <div className="hero-gradient absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/60 transition-opacity duration-500"></div>
-      </div>
-
-      {/* Content Section */}
-      <section className="relative z-10 pt-32 pb-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center">
-            <div className="inline-flex items-center space-x-2 px-5 py-2.5 mb-8 relative group">
-              <div className="absolute inset-0 bg-surface/80 dark:bg-surface/80 rounded-full border backdrop-blur-xl border-border"></div>
-
-              {/* Content */}
-              <div className="relative flex items-center space-x-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                </span>
-
-                <ShinyText
-                  size="sm"
-                  weight="normal"
-                  speed={3}
-                  intensity={1}
-                  shineWidth={80}
-                  pauseOnHover={true}
-                  repeat="infinite"
-                  gradientType="linear"
-                  className="text-gray-light"
-                >
-                  Available for New Opportunities
-                </ShinyText>
-              </div>
-            </div>
-
-            {/* Heading */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light mb-6 leading-[1.1] text-foreground transition-colors duration-300">
-              Full-Stack{" "}
-              <span className="text-primary font-medium">Developer</span>
-              <br />&{" "}
-              <span className="text-primary font-medium">
-                Gen AI Engineer
-              </span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-md mb-10 max-w-2xl mx-auto text-foreground text-sm md:text-lg transition-colors duration-300">
-              I build modern, scalable, and high performance web applications
-              using React, Next.js, Node.js, and GraphQL with clean UI and
-              powerful backend architecture.
-            </p>
-
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-4">
-              <AnimatedButton
-                label="Download CV"
-                icon={Download}
-                iconSize={24}
-                size="lg"
-                onClick={handleDownloadCV}
-              />
-
-              <button
-                onClick={handleWhatsAppContact}
-                className="w-auto px-8 py-4 border border-border text-foreground rounded-lg bg-background/80 font-semibold hover:bg-transparent transition-all duration-500 cursor-pointer transform flex items-center justify-center gap-2"
-              >
-                <MessageSquare size={18} />
-                <span>Get in Touch</span>
-              </button>
-            </div>
-          </div>
+          {/* Overall subtle gradient for better blending */}
+          <div className="hero-gradient absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/60 transition-opacity duration-500"></div>
         </div>
-      </section>
 
-      {/* Border Shine Animation */}
-      <style jsx>{`
-        @keyframes shine-border {
-          0%,
-          100% {
-            background-position: 200% 0;
-          }
-          50% {
-            background-position: -200% 0;
-          }
-        }
+        <section className="relative z-10 pt-45 pb-20">
+          <div className={`text-center ${SECTION_CONTAINER}`}>
+            <motion.h1
+              variants={container}
+              initial="hidden"
+              animate="show"
+              className="mb-7 text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl"
+            >
+              {headline.map((line) => (
+                <span key={line.accent} className="block">
+                  {line.plain.map((text) => (
+                    <span key={text}>
+                      <Word>{text}</Word>{" "}
+                    </span>
+                  ))}
+                  <Word accent>{line.accent}</Word>
+                </span>
+              ))}
+            </motion.h1>
 
-        .animate-shine-border {
-          animation: shine-border 3s linear infinite;
-        }
-      `}</style>
-    </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
+              className="mx-auto max-w-2xl"
+            >
+              <ShinyText
+                size="xl"
+                weight="normal"
+                speed={4}
+                intensity={1}
+                shineWidth={80}
+                pauseOnHover={true}
+                repeat="infinite"
+                gradientType="linear"
+                className="text-muted"
+              >
+                I turn rough ideas into live products: fast MERN apps,
+                cloud-native infrastructure and teams of AI agents that handle
+                the busywork, so you can focus on growing.
+              </ShinyText>
+            </motion.div>
+          </div>
+        </section>
+      </div>
+    </MotionConfig>
   );
 }

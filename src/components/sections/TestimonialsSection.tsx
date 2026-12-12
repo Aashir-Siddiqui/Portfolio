@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import { testimonialsData } from "@/lib/data";
+import { SECTION_CONTAINER, SECTION_SPACING } from "@/lib/layout";
+import SectionHeader from "@/components/SectionHeader";
 import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import ShinyText from "@/components/lightswind/shiny-text";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
+
+const AUTOPLAY_MS = 5000;
 
 export default function TestimonialsSection() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -16,22 +19,17 @@ export default function TestimonialsSection() {
     dragFree: false,
   });
 
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const carouselInView = useInView(carouselRef, { amount: 0.3 });
 
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
-    setCanScrollPrev(emblaApi.canScrollPrev());
-    setCanScrollNext(emblaApi.canScrollNext());
     setSelectedIndex(emblaApi.selectedScrollSnap());
   }, [emblaApi]);
 
@@ -40,66 +38,66 @@ export default function TestimonialsSection() {
     onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
+
+    // Pause autoplay while the user is dragging the carousel
+    const pause = () => setIsPaused(true);
+    const resume = () => setIsPaused(false);
+    emblaApi.on("pointerDown", pause);
+    emblaApi.on("pointerUp", resume);
+
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+      emblaApi.off("pointerDown", pause);
+      emblaApi.off("pointerUp", resume);
+    };
   }, [emblaApi, onSelect]);
 
-  // Auto-scroll every 5 seconds
+  // Autoplay: only while visible and not hovered/dragged. The timer restarts
+  // after every slide change, so a manual click never causes a double jump.
   useEffect(() => {
-    if (!emblaApi) return;
+    if (!emblaApi || isPaused || !carouselInView) return;
 
-    const autoScroll = setInterval(() => {
-      if (emblaApi.canScrollNext()) {
-        emblaApi.scrollNext();
-      } else {
-        emblaApi.scrollTo(0);
-      }
-    }, 5000);
-
-    return () => clearInterval(autoScroll);
-  }, [emblaApi]);
+    const timer = setTimeout(() => emblaApi.scrollNext(), AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [emblaApi, isPaused, carouselInView, selectedIndex]);
 
   return (
     <section
       id="testimonials"
-      className="min-h-screen py-20 bg-background dark:bg-background"
+      className={`font-roobert bg-background ${SECTION_SPACING}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground dark:text-foreground leading-normal mb-6"
-            style={{ fontFamily: "var(--font-poppins)" }}
+      <div className={SECTION_CONTAINER}>
+        <SectionHeader
+          title={testimonialsData.heading}
+          description={testimonialsData.subHeading}
+        />
+
+        {/* Carousel */}
+        <motion.div
+          ref={carouselRef}
+          className="relative md:px-14"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div
+            className="-mx-3 overflow-hidden"
+            ref={emblaRef}
           >
-            {testimonialsData.heading}
-          </h2>
-
-          {/* Subheading */}
-          <p className="text-base sm:text-lg md:text-xl text-muted dark:text-muted max-w-3xl mx-auto leading-relaxed">
-            {testimonialsData.subHeading}
-          </p>
-        </div>
-
-        {/* Carousel Container */}
-        <div className="relative">
-          {/* Carousel */}
-          <div className="overflow-hidden" ref={emblaRef}>
-            <div className="flex">
+            <div className="flex py-2">
               {testimonialsData.testimonials.map((testimonial, index) => (
                 <div
                   key={testimonial.id}
-                  className="flex-[0_0_100%] min-w-0 sm:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(33.333%-16px)] pl-0 first:pl-0 last:pr-0"
+                  className="min-w-0 flex-[0_0_100%] px-3 sm:flex-[0_0_50%] lg:flex-[0_0_33.3333%]"
                 >
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
-                    }}
-                    viewport={{ once: true }}
-                    className="h-full"
-                  >
-                    <TestimonialCard testimonial={testimonial} />
-                  </motion.div>
+                  <TestimonialCard
+                    testimonial={testimonial}
+                    isActive={index === selectedIndex}
+                  />
                 </div>
               ))}
             </div>
@@ -108,39 +106,33 @@ export default function TestimonialsSection() {
           {/* Navigation Buttons - Desktop */}
           <button
             onClick={scrollPrev}
-            disabled={!canScrollPrev}
-            className={`hidden md:flex absolute left-5 top-1/2 -translate-y-1/2 -translate-x-12 w-12 h-12 items-center justify-center rounded-full bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border border-border/30 dark:border-border/30 transition-all duration-300 ${
-              canScrollPrev
-                ? "text-foreground dark:text-foreground hover:bg-primary hover:text-background dark:hover:text-background hover:border-primary cursor-pointer"
-                : "text-muted/30 dark:text-muted/30 cursor-not-allowed"
-            }`}
+            aria-label="Previous testimonial"
+            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-xl border border-border/30 text-foreground transition-all duration-300 cursor-pointer hover:bg-primary hover:text-background hover:border-primary active:scale-95"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
 
           <button
             onClick={scrollNext}
-            disabled={!canScrollNext}
-            className={`hidden md:flex absolute right-5 top-1/2 -translate-y-1/2 translate-x-12 w-12 h-12 items-center justify-center rounded-full bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border border-border/30 dark:border-border/30 transition-all duration-300 ${
-              canScrollNext
-                ? "text-foreground dark:text-foreground hover:bg-primary hover:text-background dark:hover:text-background hover:border-primary cursor-pointer"
-                : "text-muted/30 dark:text-muted/30 cursor-not-allowed"
-            }`}
+            aria-label="Next testimonial"
+            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-xl border border-border/30 text-foreground transition-all duration-300 cursor-pointer hover:bg-primary hover:text-background hover:border-primary active:scale-95"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
-        </div>
+        </motion.div>
 
-        {/* Dots Indicator - Mobile */}
-        <div className="flex md:hidden justify-center items-center gap-2 mt-8">
+        {/* Dots Indicator */}
+        <div className="flex justify-center items-center gap-2 mt-8">
           {testimonialsData.testimonials.map((_, index) => (
             <button
               key={index}
               onClick={() => emblaApi?.scrollTo(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              aria-label={`Go to testimonial ${index + 1}`}
+              aria-current={index === selectedIndex}
+              className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
                 index === selectedIndex
-                  ? "w-8 bg-primary dark:bg-primary"
-                  : "w-2 bg-border dark:bg-border hover:bg-primary/50 dark:hover:bg-primary/50"
+                  ? "w-8 bg-primary"
+                  : "w-2 bg-border hover:bg-primary/50"
               }`}
             />
           ))}
@@ -153,13 +145,26 @@ export default function TestimonialsSection() {
 // Individual Testimonial Card Component
 interface TestimonialCardProps {
   testimonial: (typeof testimonialsData.testimonials)[0];
+  isActive: boolean;
 }
 
-function TestimonialCard({ testimonial }: TestimonialCardProps) {
+function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
   return (
-    <div className="group relative h-full min-h-[320px]">
-      {/* Main Card Container */}
-      <div className="relative bg-surface/60 dark:bg-surface/60 backdrop-blur-xl border border-border/20 dark:border-border/20 rounded-3xl p-6 sm:p-8 hover:border-primary/30 dark:hover:border-primary/30 transition-all duration-500 h-full flex flex-col mx-3">
+    // The centered card is in focus; its neighbours step back
+    <div
+      className={`group relative h-full min-h-[320px] transition-all duration-500 ease-out ${
+        isActive ? "opacity-100" : "opacity-50"
+      }`}
+    >
+      <div className="relative bg-surface/60 backdrop-blur-xl border border-border/20 rounded-3xl p-6 sm:p-8 overflow-hidden hover:border-primary/30 transition-colors duration-500 h-full flex flex-col">
+        {/* Accent line that draws in when the card becomes active */}
+        <span
+          aria-hidden="true"
+          className={`absolute inset-x-0 top-0 h-0.5 origin-left bg-primary/70 transition-transform duration-700 ease-out ${
+            isActive ? "scale-x-100" : "scale-x-0"
+          }`}
+        />
+
         {/* Top Section - Client Info */}
         <div className="flex items-start gap-4 mb-6 flex-shrink-0">
           <div className="relative flex-shrink-0">
@@ -176,23 +181,24 @@ function TestimonialCard({ testimonial }: TestimonialCardProps) {
 
           {/* Name & Company */}
           <div className="flex-1 min-w-0">
-            <h4 className="text-lg font-bold text-foreground dark:text-foreground mb-1 truncate">
+            <h4 className="text-lg font-bold text-foreground mb-1 truncate">
               {testimonial.name}
             </h4>
-            <p className="text-sm text-muted dark:text-muted truncate">
-              {testimonial.role}
-            </p>
-            <p className="text-xs text-muted/60 dark:text-muted/60 truncate">
+            <p className="text-sm text-muted truncate">{testimonial.role}</p>
+            <p className="text-xs text-muted/60 truncate">
               {testimonial.company}
             </p>
           </div>
 
-          {/* Star Rating - Compact */}
+          {/* Star Rating: stars pop in one after another on the active card */}
           <div className="flex items-center gap-0.5 flex-shrink-0">
             {[...Array(testimonial.rating)].map((_, index) => (
               <Star
                 key={index}
-                className="w-3.5 h-3.5 fill-primary/80 text-primary/80"
+                className={`w-3.5 h-3.5 fill-primary/80 text-primary/80 transition-all duration-300 ${
+                  isActive ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                }`}
+                style={{ transitionDelay: isActive ? `${200 + index * 70}ms` : "0ms" }}
               />
             ))}
           </div>
@@ -202,19 +208,27 @@ function TestimonialCard({ testimonial }: TestimonialCardProps) {
         <div className="w-full h-px bg-gradient-to-r from-transparent via-border/50 to-transparent mb-6 flex-shrink-0"></div>
 
         {/* Feedback Text */}
-        <div className="flex-1 mb-6">
-          <p className="text-sm sm:text-base text-foreground/90 dark:text-foreground/90 leading-relaxed">
+        <div
+          className={`flex-1 mb-6 transition-all duration-700 ease-out ${
+            isActive ? "translate-y-0 opacity-100" : "translate-y-2 opacity-80"
+          }`}
+        >
+          <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
             {testimonial.feedback}
           </p>
         </div>
 
         {/* Quote Mark - Subtle */}
-        <div className="absolute bottom-4 right-6 opacity-5 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none">
+        <div
+          className={`absolute bottom-4 right-6 transition-all duration-700 pointer-events-none ${
+            isActive ? "opacity-10 -rotate-0" : "opacity-[0.04] -rotate-12"
+          }`}
+        >
           <Quote className="w-20 h-20 text-primary" strokeWidth={1} />
         </div>
 
         {/* Shine Effect */}
-        <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-foreground/5 to-transparent"></div>
         </div>
       </div>

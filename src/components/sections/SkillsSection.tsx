@@ -1,6 +1,9 @@
 "use client";
 
 import { allSkills } from "@/lib/data";
+import { SECTION_CONTAINER, SECTION_SPACING } from "@/lib/layout";
+import SectionHeader from "@/components/SectionHeader";
+import { motion, MotionConfig } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -12,40 +15,32 @@ export default function SkillsSection() {
   const thirdRowSkills = allSkills.slice(rowSize * 2);
 
   return (
+    <MotionConfig reducedMotion="user">
     <section
       id="skills"
-      className="min-h-screen py-20 bg-background dark:bg-background overflow-hidden"
+      className={`font-roobert bg-background overflow-hidden ${SECTION_SPACING}`}
     >
-      {/* Section Header */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 text-center">
-        <h2 className="text-3xl sm:text-4xl md:text-6xl font-light text-foreground dark:text-foreground mb-6 leading-tight">
-          Expertise Across Modern{" "}
-          <span className="text-primary dark:text-primary font-medium">
-            Technologies
-          </span>
-          💻 &{" "}
-          <span className="text-primary dark:text-primary font-medium">
-            Frameworks
-          </span>
-        </h2>
-        <p className="text-base sm:text-lg md:text-xl text-muted dark:text-muted max-w-3xl mx-auto leading-relaxed">
-          Modern technologies and platforms I work with to build scalable,
-          high-performance solutions
-        </p>
-      </div>
+      <div className={SECTION_CONTAINER}>
+        <SectionHeader
+          title="A Stack Built to Scale"
+          description="The tools I use to ship fast, reliable products."
+        />
 
-      {/* Marquee Rows Container */}
-      <div className="max-w-7xl mx-auto">
-        {/* First Row - Right to Left */}
-        <MarqueeRow skills={firstRowSkills} direction="right" />
-
-        {/* Second Row - Left to Right */}
-        <MarqueeRow skills={secondRowSkills} direction="left" />
-
-        {/* Third Row - Right to Left */}
-        <MarqueeRow skills={thirdRowSkills} direction="right" />
+        {/* Rows slide in from alternating sides, one after another */}
+        {[firstRowSkills, secondRowSkills, thirdRowSkills].map((row, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: i % 2 ? -80 : 80, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <MarqueeRow skills={row} direction={i % 2 ? "left" : "right"} />
+          </motion.div>
+        ))}
       </div>
     </section>
+    </MotionConfig>
   );
 }
 
@@ -125,7 +120,7 @@ function MarqueeRow({
 function SkillCard({
   skill,
 }: {
-  skill: { id: string; name: string; logo: string };
+  skill: { id: string; name: string; logo?: string };
 }) {
   const [showName, setShowName] = useState(false);
 
@@ -139,21 +134,35 @@ function SkillCard({
       <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
       {/* Glassy Card Container */}
-      <div className="group relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl hover:border-primary/60 dark:hover:border-primary/60 hover:bg-surface/50 dark:hover:bg-surface/50 transition-all duration-300">
+      <div className="group relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-3xl hover:border-primary/60 dark:hover:border-primary/60 hover:bg-surface/50 dark:hover:bg-surface/50 transition-all duration-300">
         {/* Shine Effect */}
         <div className="absolute inset-0 rounded-2xl overflow-hidden">
           <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-foreground/10 to-transparent"></div>
         </div>
 
         {/* Logo */}
-        <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 z-10">
-          <Image
-            src={skill.logo}
-            alt={skill.name}
-            width={64}
-            height={64}
-            className="object-contain transition-all duration-300 filter drop-shadow-lg"
-          />
+        <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 z-10 flex items-center justify-center">
+          {skill.logo ? (
+            <Image
+              src={skill.logo}
+              alt={skill.name}
+              width={64}
+              height={64}
+              className="object-contain transition-all duration-300 filter drop-shadow-lg"
+            />
+          ) : (
+            <span
+              aria-label={skill.name}
+              className="text-sm sm:text-base font-bold text-primary"
+            >
+              {skill.name
+                .split(/[\s(]+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0])
+                .join("")}
+            </span>
+          )}
         </div>
 
         {/* Reflection Effect */}
@@ -167,7 +176,6 @@ function SkillCard({
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-2 pointer-events-none"
         }`}
-        style={{ fontFamily: "var(--font-roboto)" }}
       >
         <div className="relative">
           {/* Glow behind label */}

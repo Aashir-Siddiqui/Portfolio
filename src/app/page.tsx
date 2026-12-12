@@ -12,7 +12,7 @@ import TestimonialsSection from "@/components/sections/TestimonialsSection";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background transition-colors duration-300">
+    <main className="relative min-h-screen overflow-x-clip bg-background transition-colors duration-300">
       <HeroSection />
       <AboutSection />
       <SkillsSection />

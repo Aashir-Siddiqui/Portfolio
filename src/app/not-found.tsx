@@ -4,7 +4,7 @@ import React from "react";
 import { Home, ArrowLeft, Search, Mail, FileQuestion } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import logo from "../../public/images/logo.png";
+import logo from "../../public/images/logo.svg";
 import AnimatedButton from "@/components/AnimatedButton";
 
 export default function NotFound() {
