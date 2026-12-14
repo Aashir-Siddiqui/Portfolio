@@ -268,7 +268,7 @@ export default function Footer() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
+                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/50 dark:border-border/50 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
                       aria-label={social.name}
                     >
                       <Icon className="w-4 h-4" />
@@ -383,7 +383,7 @@ export default function Footer() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
+                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/50 dark:border-border/50 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
                       aria-label={social.name}
                     >
                       <Icon className="w-4 h-4" />

@@ -160,10 +160,12 @@ export function ShinyText({
   return (
     <motion.span
       className={cn(
-        "bg-clip-text text-transparent inline-block",
+        "shiny-text inline-block",
         sizeClasses[size],
         weightClasses[weight],
-        className
+        className,
+        // Must come after className, or a text colour class overrides it and hides the shine
+        "bg-clip-text text-transparent"
       )}
       style={{
         backgroundImage: createGradient(),

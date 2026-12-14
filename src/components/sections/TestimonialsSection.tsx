@@ -96,8 +96,8 @@ export default function TestimonialsSection() {
                 >
                   <motion.div
                     className="h-full"
-                    initial={{ opacity: 0, y: 60, rotate: 3, scale: 0.92 }}
-                    whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                    initial={{ opacity: 0, y: 60, scale: 0.92 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{
                       type: "spring",
@@ -120,7 +120,7 @@ export default function TestimonialsSection() {
           <button
             onClick={scrollPrev}
             aria-label="Previous testimonial"
-            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-xl border border-border/30 text-foreground transition-all duration-300 cursor-pointer hover:bg-primary hover:text-background hover:border-primary active:scale-95"
+            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-xl border border-border/50 text-foreground transition-all duration-300 cursor-pointer hover:bg-primary hover:text-background hover:border-primary active:scale-95"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
@@ -128,7 +128,7 @@ export default function TestimonialsSection() {
           <button
             onClick={scrollNext}
             aria-label="Next testimonial"
-            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-xl border border-border/30 text-foreground transition-all duration-300 cursor-pointer hover:bg-primary hover:text-background hover:border-primary active:scale-95"
+            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-xl border border-border/50 text-foreground transition-all duration-300 cursor-pointer hover:bg-primary hover:text-background hover:border-primary active:scale-95"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
@@ -144,7 +144,7 @@ export default function TestimonialsSection() {
               aria-current={index === selectedIndex}
               className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
                 index === selectedIndex
-                  ? "w-8 bg-primary"
+                  ? "w-3 h-3 bg-primary"
                   : "w-2 bg-border hover:bg-primary/50"
               }`}
             />
@@ -169,7 +169,7 @@ function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
         isActive ? "-translate-y-1 opacity-100" : "translate-y-0 opacity-50"
       }`}
     >
-      <div className="relative bg-surface/60 backdrop-blur-xl border border-border/20 rounded-3xl p-6 sm:p-8 overflow-hidden hover:border-primary/30 transition-colors duration-500 h-full flex flex-col">
+      <div className="relative bg-surface/60 backdrop-blur-xl border border-border/40 rounded-3xl p-6 sm:p-8 overflow-hidden hover:border-primary/30 transition-colors duration-500 h-full flex flex-col">
         {/* Accent line that draws in when the card becomes active */}
         <span
           aria-hidden="true"
@@ -181,7 +181,7 @@ function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
         {/* Top Section - Client Info */}
         <div className="flex items-start gap-4 mb-6 flex-shrink-0">
           <div className="relative flex-shrink-0">
-            <div className={`relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center overflow-hidden p-0 sm:p-1 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isActive ? "scale-110 rotate-0" : "scale-90 -rotate-12"}`}>
+            <div className={`relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center overflow-hidden p-0 sm:p-1 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isActive ? "scale-110" : "scale-90"}`}>
               <Image
                 src={testimonial.avatar}
                 alt={testimonial.name}
@@ -234,7 +234,7 @@ function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
         {/* Quote Mark - Subtle */}
         <div
           className={`absolute bottom-4 right-6 transition-all duration-700 pointer-events-none ${
-            isActive ? "opacity-10 -rotate-0" : "opacity-[0.04] -rotate-12"
+            isActive ? "opacity-10" : "opacity-[0.04]"
           }`}
         >
           <Quote className="w-20 h-20 text-primary" strokeWidth={1} />

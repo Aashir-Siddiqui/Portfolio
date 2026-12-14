@@ -63,13 +63,25 @@ export default function HeroSection() {
           <div className="hero-gradient absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/60 transition-opacity duration-500"></div>
         </div>
 
+        {/* Light Mode: glassy primary light from the bottom-right corner, reaching
+            the intro text. Heavy blur means there are no visible edges, and the
+            mask fades it into the About section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
+        >
+          <div className="absolute -bottom-[6%] -right-[10%] h-[70%] w-[55%] rounded-full bg-primary/30 blur-[120px] lg:-bottom-[20%] lg:h-[80%] lg:bg-primary/40 lg:blur-[150px]" />
+          <div className="absolute bottom-[10%] right-[18%] h-[42%] w-[48%] rounded-full bg-primary/16 blur-[140px] lg:-bottom-[3%] lg:h-[50%] lg:bg-primary/24 lg:blur-[170px]" />
+          <div className="absolute bottom-[17%] right-[38%] h-[30%] w-[34%] rounded-full bg-primary/10 blur-[120px] lg:bottom-[3%] lg:h-[38%] lg:bg-primary/16 lg:blur-[150px]" />
+        </div>
+
         <section className="relative z-10 pt-45 pb-20">
           <div className={`text-center ${SECTION_CONTAINER}`}>
             <motion.h1
               variants={container}
               initial="hidden"
               animate="show"
-              className="mb-7 text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl"
+              className="mb-7 text-5xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl"
             >
               {headline.map((line) => (
                 <span key={line.accent} className="block">

@@ -30,11 +30,14 @@ export default function SkillsSection() {
         {[firstRowSkills, secondRowSkills, thirdRowSkills].map((row, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, x: i % 2 ? -160 : 160, rotateX: 60, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, x: 0, rotateX: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1, delay: i * 0.2, ease: [0.22, 1, 0.36, 1] }}
-            style={{ transformPerspective: 900 }}
+            initial={{ opacity: 0, x: i % 2 ? -120 : 120 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              x: { duration: 1.6, delay: i * 0.18, ease: [0.16, 1, 0.3, 1] },
+              opacity: { duration: 1.1, delay: i * 0.18, ease: "easeOut" },
+            }}
+            style={{ willChange: "transform, opacity" }}
           >
             <MarqueeRow skills={row} direction={i % 2 ? "left" : "right"} />
           </motion.div>
@@ -127,18 +130,15 @@ function SkillCard({
 
   return (
     <motion.div
-      className="flex-shrink-0 relative"
-      whileHover={{ y: -10, scale: 1.08, rotate: -3 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: "spring", stiffness: 300, damping: 15 }}
+      className="group flex-shrink-0 relative"
+      whileHover={{ y: -8 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setShowName(true)}
       onMouseLeave={() => setShowName(false)}
     >
-      {/* Glow Effect on Hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
       {/* Glassy Card Container */}
-      <div className="group relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-3xl hover:border-primary/60 dark:hover:border-primary/60 hover:bg-surface/50 dark:hover:bg-surface/50 transition-all duration-300">
+      <div className="group relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/50 dark:border-border/30 rounded-3xl hover:border-primary/60 dark:hover:border-primary/60 hover:bg-surface/50 dark:hover:bg-surface/50 transition-all duration-300">
         {/* Shine Effect */}
         <div className="absolute inset-0 rounded-2xl overflow-hidden">
           <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-foreground/10 to-transparent"></div>
@@ -152,7 +152,7 @@ function SkillCard({
               alt={skill.name}
               width={64}
               height={64}
-              className="object-contain transition-all duration-300 filter drop-shadow-lg"
+              className="object-contain transition-transform duration-500 ease-out group-hover:scale-110"
             />
           ) : (
             <span

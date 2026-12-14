@@ -1,6 +1,7 @@
 "use client";
 
 import ScrollReveal from "@/components/lightswind/scroll-reveal";
+import SectionHeader from "@/components/SectionHeader";
 import { aboutData } from "@/lib/data";
 import { SECTION_CONTAINER } from "@/lib/layout";
 import Image from "next/image";
@@ -141,7 +142,14 @@ export default function AboutSection() {
       aria-label="About me"
       className="font-roobert relative h-[220svh] bg-background"
     >
-      <div className="sticky top-0 flex h-svh items-center bg-background py-5">
+      <div className="sticky top-0 flex h-svh flex-col justify-center bg-background pt-20 pb-5">
+        <div className={SECTION_CONTAINER}>
+          <SectionHeader
+            title="Beyond the Code"
+            description="Where sharp thinking meets software that makes a difference."
+            marginClassName="mb-4 sm:mb-5"
+          />
+        </div>
         <ScrollReveal
           scrollProgress={scrollYProgress}
           containerClassName={SECTION_CONTAINER}

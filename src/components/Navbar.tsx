@@ -106,7 +106,7 @@ export default function Navbar() {
         <div
           className={`rounded-full ring-1 ring-inset transition-[background-color,box-shadow,padding,backdrop-filter] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
             scrolled
-              ? "ring-border bg-background/80 backdrop-blur-xl shadow-lg px-3 sm:px-4"
+              ? "ring-black/15 dark:ring-white/15 bg-background/45 dark:bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-200 px-3 sm:px-4"
               : "ring-transparent bg-transparent backdrop-blur-none shadow-none px-0"
           }`}
         >

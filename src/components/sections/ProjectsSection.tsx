@@ -116,35 +116,32 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Cards grid */}
-        <motion.div
-          layout
+        {/* Cards grid. The key gives every filter a fresh grid, so no card can
+            get stuck in a half-finished exit state and stay invisible */}
+        <div
+          key={activeFilter}
           className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 56, scale: 0.9, rotateX: 18 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{
-                  duration: 0.7,
-                  delay: (index % 4) * 0.12,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                style={{ transformPerspective: 900 }}
-              >
-                <ProjectCard
-                  project={project}
-                  onOpen={() => setSelectedProject(project)}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+          {filteredProjects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 56, scale: 0.9, rotateX: 18 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.7,
+                delay: (index % 4) * 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              style={{ transformPerspective: 900 }}
+            >
+              <ProjectCard
+                project={project}
+                onOpen={() => setSelectedProject(project)}
+              />
+            </motion.div>
+          ))}
+        </div>
 
         {/* No Results */}
         {filteredProjects.length === 0 && (

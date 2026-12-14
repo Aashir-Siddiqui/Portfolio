@@ -305,7 +305,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder="Xavier"
-                      className="w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
+                      className="w-full pl-12 pr-4 py-3.5 bg-surface border border-border rounded-full text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-none transition-all duration-300"
                     />
                   </div>
                 </motion.div>
@@ -328,7 +328,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder="xavier@example.com"
-                      className="w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
+                      className="w-full pl-12 pr-4 py-3.5 bg-surface border border-border rounded-full text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-none transition-all duration-300"
                     />
                   </div>
                 </motion.div>
@@ -351,7 +351,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder="Project Inquiry"
-                      className="w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
+                      className="w-full pl-12 pr-4 py-3.5 bg-surface border border-border rounded-full text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-none transition-all duration-300"
                     />
                   </div>
                 </motion.div>
@@ -374,7 +374,7 @@ export default function ContactSection() {
                       required
                       rows={5}
                       placeholder="Tell me about your project..."
-                      className="h-full min-h-[8.5rem] w-full pl-12 pr-4 py-3.5 bg-surface/30 dark:bg-surface/30 border border-border/30 dark:border-border/30 rounded-xl text-foreground dark:text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 resize-none"
+                      className="h-full min-h-[8.5rem] w-full pl-12 pr-4 py-3.5 bg-surface/30 border border-border rounded-3xl text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-none transition-all duration-300 resize-none"
                     />
                   </div>
                 </motion.div>
@@ -386,7 +386,7 @@ export default function ContactSection() {
                   whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={isLoading}
-                  className="w-full px-8 py-4 bg-primary hover:bg-primary-hover text-background dark:text-background rounded-xl font-semibold transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full px-8 py-4 bg-primary hover:bg-primary-hover text-background dark:text-background rounded-full font-semibold transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
                 >
                   {isLoading ? (
                     <>
@@ -426,7 +426,7 @@ export default function ContactSection() {
               {/* Get in Touch via WhatsApp */}
               <motion.div
                 variants={cardItem}
-                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-8 transition-colors duration-300 hover:border-primary/40"
+                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/50 dark:border-border/50 rounded-3xl p-8 transition-colors duration-300 hover:border-primary/40"
               >
                 <h3 className="text-2xl font-bold text-foreground dark:text-foreground mb-4">
                   Quick Response?
@@ -449,7 +449,7 @@ export default function ContactSection() {
               {/* Social Links */}
               <motion.div
                 variants={cardItem}
-                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/30 dark:border-border/30 rounded-2xl p-8 transition-colors duration-300 hover:border-primary/40"
+                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/50 dark:border-border/50 rounded-3xl p-8 transition-colors duration-300 hover:border-primary/40"
               >
                 <h3 className="text-2xl font-bold text-foreground dark:text-foreground mb-4">
                   Connect with Me
@@ -468,6 +468,7 @@ export default function ContactSection() {
                       <motion.div
                         key={social.name}
                         variants={socialItem}
+                        className="relative hover:z-20 focus-within:z-20"
                         whileHover={{ y: -4 }}
                         whileTap={{ scale: 0.94 }}
                       >
@@ -475,8 +476,8 @@ export default function ContactSection() {
                           href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group relative flex items-center justify-center p-4 bg-surface/50 dark:bg-surface/50 border border-border/30 dark:border-border/30 rounded-xl transition-all duration-300 ${social.bgColor} ${social.color}`}
-                        title={social.name}
+                        className={`group relative flex items-center justify-center p-4 bg-surface/50 dark:bg-surface/50 border border-border/40 dark:border-border/40 rounded-2xl transition-all duration-300 ${social.bgColor} ${social.color}`}
+                        aria-label={social.name}
                       >
                         <Icon className="w-6 h-6 text-foreground dark:text-foreground transition-colors duration-300" />
 

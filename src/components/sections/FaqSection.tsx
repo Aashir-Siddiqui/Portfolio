@@ -204,7 +204,7 @@ function FaqItem({ faq, Icon, isOpen, onToggle }: FaqItemProps) {
       className={`group relative bg-surface/30 dark:bg-surface/30 backdrop-blur-sm border rounded-2xl transition-all duration-300 ${
         isOpen
           ? "border-border/50 dark:border-border/50"
-          : "border-border/20 dark:border-border/20 hover:border-border/40 dark:hover:border-border/40"
+          : "border-border/30 dark:border-border/30 hover:border-border/40 dark:hover:border-border/40"
       }`}
     >
       {/* Question Button */}
@@ -254,7 +254,7 @@ function FaqItem({ faq, Icon, isOpen, onToggle }: FaqItemProps) {
             }}
             className="overflow-hidden"
           >
-            <div className="pr-16 pb-4 pl-[4.75rem]">
+            <div className="pr-12 pb-4 pl-14">
               <motion.p
                 initial={{ y: -5, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
