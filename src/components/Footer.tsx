@@ -216,6 +216,18 @@ export default function Footer() {
   return (
     <MotionConfig reducedMotion="user">
     <footer className="font-roobert relative bg-background dark:bg-background border-t border-border/50 dark:border-border/50">
+      {/* Soft blurred primary light from the bottom-left corner, same idea as
+          the hero. The mask fades it out at the top edge, so it blends into the
+          Contact section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_top,black_60%,transparent)]"
+      >
+        <div className="absolute -bottom-[25%] -left-[10%] h-[85%] w-[55%] rounded-full bg-primary/30 blur-[120px] lg:w-[45%] lg:bg-primary/38 lg:blur-[150px]" />
+        <div className="absolute bottom-[0%] left-[16%] h-[55%] w-[45%] rounded-full bg-primary/16 blur-[140px] lg:bg-primary/22 lg:blur-[170px]" />
+        <div className="absolute bottom-[8%] left-[36%] h-[38%] w-[32%] rounded-full bg-primary/10 blur-[120px] lg:bg-primary/14 lg:blur-[150px]" />
+      </div>
+
       {/* Accent line that draws out from the centre */}
       <motion.span
         aria-hidden="true"
@@ -234,7 +246,7 @@ export default function Footer() {
         <ArrowUp className="w-5 h-5" />
       </button>
 
-      <div className={SECTION_CONTAINER}>
+      <div className={`relative ${SECTION_CONTAINER}`}>
         {/* Main Footer Content */}
         <div className="py-12 lg:py-16">
           {/* Desktop Grid Layout */}
@@ -268,7 +280,7 @@ export default function Footer() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/50 dark:border-border/50 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
+                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-foreground/25 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
                       aria-label={social.name}
                     >
                       <Icon className="w-4 h-4" />
@@ -383,7 +395,7 @@ export default function Footer() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-border/50 dark:border-border/50 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
+                      className={`w-10 h-10 rounded-full bg-surface/50 dark:bg-surface/50 border border-foreground/25 flex items-center justify-center text-muted dark:text-muted transition-all duration-300 hover:scale-110 cursor-pointer ${social.color}`}
                       aria-label={social.name}
                     >
                       <Icon className="w-4 h-4" />

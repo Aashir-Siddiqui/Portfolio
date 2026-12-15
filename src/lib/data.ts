@@ -47,7 +47,7 @@ export const allSkills = [
   { id: "20", name: "n8n", logo: "/skills/n8n.svg" },
   {
     id: "21",
-    name: "HuggingFace Transformers",
+    name: "HuggingFace",
     logo: "/skills/huggingface.svg",
   },
   { id: "22", name: "Ollama", logo: "/skills/ollama.svg" },

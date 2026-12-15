@@ -74,9 +74,17 @@ function AboutIcon({
     <motion.span
       aria-hidden="true"
       style={{ rotate, scale }}
-      className="mx-2 inline-flex h-7 w-7 translate-y-1 items-center justify-center rounded-lg border border-border bg-surface will-change-transform sm:mx-2.5 sm:h-8 sm:w-8"
+      className="mx-2 inline-flex h-7 w-7 translate-y-1 items-center justify-center rounded-lg glass backdrop-blur-none border sm:mx-2.5 sm:h-8 sm:w-8"
     >
-      <Image src={src} alt="" width={20} height={20} />
+      {/* Drawn at 2x and shown smaller, so it stays sharp while it scales */}
+      <Image
+        src={src}
+        alt=""
+        width={80}
+        height={80}
+        unoptimized
+        className="h-5 w-5"
+      />
     </motion.span>
   );
 }

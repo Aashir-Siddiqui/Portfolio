@@ -54,11 +54,6 @@ const focusIn: Variants = {
   },
 };
 
-const line: Variants = {
-  hidden: { scaleX: 0 },
-  show: { scaleX: 1, transition: { duration: 0.9, ease: EASE } },
-};
-
 export default function ServicesSection() {
   return (
     <MotionConfig reducedMotion="user">
@@ -104,13 +99,8 @@ function ServiceCard({
       whileInView="show"
       viewport={{ once: true, amount: 0.25 }}
       onMouseMove={trackMouse}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/50 bg-surface/40 p-6 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-surface/70 sm:p-7 lg:p-8"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl glass border p-6 transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-primary/50 sm:p-7 lg:p-8"
     >
-      <motion.span
-        aria-hidden="true"
-        variants={line}
-        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-primary/70"
-      />
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(320px_circle_at_var(--x)_var(--y),color-mix(in_srgb,var(--primary)_12%,transparent),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"

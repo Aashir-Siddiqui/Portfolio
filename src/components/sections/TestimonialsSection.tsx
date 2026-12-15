@@ -144,7 +144,7 @@ export default function TestimonialsSection() {
               aria-current={index === selectedIndex}
               className={`h-2 rounded-full transition-all duration-500 cursor-pointer ${
                 index === selectedIndex
-                  ? "w-3 h-3 bg-primary"
+                  ? "w-4 h-4 bg-primary"
                   : "w-2 bg-border hover:bg-primary/50"
               }`}
             />
@@ -169,15 +169,7 @@ function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
         isActive ? "-translate-y-1 opacity-100" : "translate-y-0 opacity-50"
       }`}
     >
-      <div className="relative bg-surface/60 backdrop-blur-xl border border-border/40 rounded-3xl p-6 sm:p-8 overflow-hidden hover:border-primary/30 transition-colors duration-500 h-full flex flex-col">
-        {/* Accent line that draws in when the card becomes active */}
-        <span
-          aria-hidden="true"
-          className={`absolute inset-x-0 top-0 h-0.5 origin-left bg-primary/70 transition-transform duration-700 ease-out ${
-            isActive ? "scale-x-100" : "scale-x-0"
-          }`}
-        />
-
+      <div className="relative glass border rounded-3xl p-6 sm:p-8 overflow-hidden hover:border-primary/40 transition-colors duration-500 h-full flex flex-col">
         {/* Top Section - Client Info */}
         <div className="flex items-start gap-4 mb-6 flex-shrink-0">
           <div className="relative flex-shrink-0">

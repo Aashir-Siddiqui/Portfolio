@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { processData } from "@/lib/data";
 import { SECTION_CONTAINER, SECTION_SPACING } from "@/lib/layout";
 import SectionHeader from "@/components/SectionHeader";
@@ -47,18 +47,27 @@ interface ProcessItemProps {
 
 function ProcessItem({ step }: ProcessItemProps) {
   const itemRef = useRef<HTMLLIElement>(null);
-  const reached = useInView(itemRef, { once: true, margin: "0px 0px -25% 0px" });
+  const inView = useInView(itemRef, { once: true, margin: "0px 0px -25% 0px" });
+  // On a reload, cards that are already on screen appear one after another,
+  // instead of all blurring in at the same moment
+  const [cascade, setCascade] = useState<number | null>(null);
+  const reached = inView || cascade !== null;
   const reduceMotion = useReducedMotion();
   const Icon = stepIcons[step.id] ?? CodeXml;
   const number = String(step.id).padStart(2, "0");
 
-  // Every card uses the same calm entrance, so the timeline reads as one flow
+  useLayoutEffect(() => {
+    const top = itemRef.current?.getBoundingClientRect().top ?? Infinity;
+    if (top < window.innerHeight * 0.75) setCascade(0.1 + step.id * 0.12);
+  }, [step.id]);
+
+  // Every card unfolds downward like a wipe, so the timeline reads as one flow
   const hidden = reduceMotion
     ? { opacity: 0 }
-    : { opacity: 0, x: 40, filter: "blur(8px)" };
+    : { opacity: 0, y: 28, clipPath: "inset(0 0 100% 0 round 16px)" };
   const shown = reduceMotion
     ? { opacity: 1 }
-    : { opacity: 1, x: 0, filter: "blur(0px)" };
+    : { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0 round 16px)" };
 
   // Soft spotlight that follows the cursor inside the card
   const mouseX = useMotionValue(0);
@@ -90,19 +99,10 @@ function ProcessItem({ step }: ProcessItemProps) {
       <motion.div
         initial={hidden}
         animate={reached ? shown : hidden}
-        transition={{ duration: 0.9, ease: EASE }}
+        transition={{ duration: 0.9, ease: EASE, delay: cascade ?? 0 }}
         onMouseMove={handleMouseMove}
-        className="group relative overflow-hidden rounded-2xl border border-border bg-surface-light/60 p-5 shadow-sm transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-primary/40 sm:p-6"
+        className="group relative overflow-hidden rounded-2xl glass border p-5 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-primary/40 sm:p-6"
       >
-        {/* Accent line that draws itself across the top */}
-        <motion.span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-0.5 origin-left bg-primary/70"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: reached ? 1 : 0 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        />
-
         {/* Cursor spotlight */}
         <motion.span
           aria-hidden="true"
@@ -176,6 +176,11 @@ export default function ProcessSection() {
     damping: 28,
     restDelta: 0.001,
   });
+
+  // On a reload the line starts at the right length, instead of sweeping up from zero
+  useEffect(() => {
+    lineScale.jump(scrollYProgress.get());
+  }, [lineScale, scrollYProgress]);
 
   return (
     <section

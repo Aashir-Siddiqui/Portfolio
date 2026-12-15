@@ -144,6 +144,59 @@ html {
   ) !important;
 }
 
+/* Glass surfaces with a touch of the primary colour. They sit in the components
+   layer, so a utility class (like a hover border) can still override them. */
+@layer components {
+  .glass {
+    background-color: color-mix(in srgb, var(--background) 45%, transparent);
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--primary) 16%, transparent),
+      color-mix(in srgb, var(--primary) 3%, transparent) 60%
+    );
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    border-color: color-mix(in srgb, var(--primary) 100%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+
+  /* Light theme: a white edge would vanish, so the top edge gets a primary one */
+  :root:not(.dark) .glass,
+  :root:not(.dark) .glass-nav {
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+
+  /* Navbar once scrolled: same glass, but a plain colour so it can fade in */
+  .glass-nav {
+    background-color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--primary) 14%, var(--background)) 55%,
+      transparent
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    backdrop-filter: blur(24px) saturate(1.8);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+}
+
+/* Installed PWA: paint the system navigation bar area (back / tabs buttons)
+   black. It only has an effect where the phone draws that bar over the page. */
+@media (display-mode: standalone) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 0 0;
+    height: env(safe-area-inset-bottom);
+    background: #000;
+    pointer-events: none;
+    z-index: 2147483647;
+  }
+}
+
 /* View Transition API support */
 ::view-transition-old(root),
 ::view-transition-new(root) {

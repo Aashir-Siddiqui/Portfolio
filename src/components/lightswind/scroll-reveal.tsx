@@ -78,14 +78,12 @@ function RevealWord({
 }) {
   const opacity = useTransform(progress, [start, end], [baseOpacity, 1]);
   const y = useTransform(progress, [start, end], [12, 0]);
-  const filter = useTransform(
-    progress,
-    [start, end],
-    [
-      enableBlur ? "blur(" + blurStrength + "px)" : "blur(0px)",
-      "blur(0px)",
-    ]
-  );
+  const filter = useTransform(progress, (p) => {
+    // No filter at all once revealed (or for icons): keeps text and icons crisp
+    if (!enableBlur || p >= end) return "none";
+    const t = Math.min(1, Math.max(0, (p - start) / (end - start)));
+    return "blur(" + ((1 - t) * blurStrength).toFixed(2) + "px)";
+  });
 
   return (
     <motion.span className="inline-block" style={{ opacity, y, filter }}>
@@ -193,7 +191,7 @@ export function ScrollReveal({
               start={start}
               end={Math.max(end, start + 0.001)}
               baseOpacity={baseOpacity}
-              enableBlur={enableBlur}
+              enableBlur={enableBlur && typeof part.value === "string"}
               blurStrength={blurStrength}
             >
               {part.value}

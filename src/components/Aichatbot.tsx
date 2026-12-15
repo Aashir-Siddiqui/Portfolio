@@ -275,7 +275,7 @@ export default function AIChatbot() {
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.2 }}
             onClick={() => setIsOpen(true)}
-            className="group fixed bottom-5 right-5 z-50 h-14 w-14 cursor-pointer rounded-full sm:bottom-6 sm:right-6"
+            className="group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-50 h-14 w-14 cursor-pointer rounded-full sm:bottom-6 sm:right-6"
             aria-label="Open AI assistant"
           >
             {/* Breathing halo: opens, then closes. No fading wave. */}
@@ -311,10 +311,10 @@ export default function AIChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="font-roobert fixed inset-0 z-[60] flex h-dvh w-full flex-col overflow-hidden bg-background sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(680px,calc(100dvh-3rem))] sm:w-[420px] sm:rounded-3xl sm:border sm:border-border/60 sm:shadow-2xl"
+            className="font-roobert fixed inset-0 z-[60] flex h-dvh w-full flex-col overflow-hidden bg-background/85 backdrop-blur-2xl sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(680px,calc(100dvh-3rem))] sm:w-[420px] sm:rounded-3xl sm:border sm:border-primary/25 sm:shadow-2xl"
           >
             {/* Header */}
-            <div className="flex flex-shrink-0 items-center justify-between gap-3 border-b border-border/50 bg-surface/60 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-3">
+            <div className="flex flex-shrink-0 items-center justify-between gap-3 border-b border-primary/20 bg-primary/5 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-3">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="relative flex-shrink-0">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-background">
@@ -378,7 +378,7 @@ export default function AIChatbot() {
                         className={`px-3.5 py-2.5 text-sm leading-relaxed ${
                           message.role === "user"
                             ? "rounded-2xl rounded-tr-md bg-primary text-background"
-                            : "rounded-2xl rounded-tl-md border border-border/50 bg-surface text-foreground"
+                            : "rounded-2xl rounded-tl-md glass border text-foreground"
                         }`}
                       >
                         {message.id === "welcome" ? (
@@ -442,7 +442,7 @@ export default function AIChatbot() {
                     <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center text-primary">
                       <Bot className="h-6 w-6" />
                     </div>
-                    <div className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-border/50 bg-surface px-4 py-3.5">
+                    <div className="flex items-center gap-1 rounded-2xl rounded-tl-md glass border px-4 py-3.5">
                       {[0, 150, 300].map((delay) => (
                         <span
                           key={delay}
@@ -474,7 +474,7 @@ export default function AIChatbot() {
                             }}
                             onClick={() => handleSend(text)}
                             disabled={isRateLimited}
-                            className="group flex w-full cursor-pointer items-center gap-3 rounded-full border border-border/60 bg-surface py-1.5 pl-1.5 pr-4 text-left text-sm text-foreground transition-colors duration-200 hover:border-primary/60 hover:bg-surface-light active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="group flex w-full cursor-pointer items-center gap-3 rounded-full glass border py-1.5 pl-1.5 pr-4 text-left text-sm text-foreground transition-colors duration-200 hover:border-primary/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-background">
                               <QuestionIcon
@@ -501,9 +501,9 @@ export default function AIChatbot() {
               </div>
 
               {/* Input */}
-              <div className="flex-shrink-0 border-t border-border/50 bg-background px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-4 sm:pb-3">
+              <div className="flex-shrink-0 border-t border-primary/20 bg-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-4 sm:pb-3">
                 {isRateLimited ? (
-                  <div className="mb-3 rounded-xl border border-border/60 bg-surface px-3 py-2.5 text-xs text-muted">
+                  <div className="mb-3 rounded-xl glass border px-3 py-2.5 text-xs text-muted">
                     Message limit reached ({MESSAGE_LIMIT} messages). Try again
                     in{" "}
                     <span className="font-medium text-foreground">
@@ -520,7 +520,7 @@ export default function AIChatbot() {
                   )
                 )}
 
-                <div className="flex items-center gap-2 rounded-full border border-border/60 bg-surface py-1.5 pl-4 pr-1.5 transition-colors focus-within:border-primary/60">
+                <div className="flex items-center gap-2 rounded-full glass border py-1.5 pl-4 pr-1.5 transition-colors focus-within:border-primary/60">
                   <input
                     ref={inputRef}
                     type="text"

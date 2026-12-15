@@ -3,9 +3,9 @@
 import { allSkills } from "@/lib/data";
 import { SECTION_CONTAINER, SECTION_SPACING } from "@/lib/layout";
 import SectionHeader from "@/components/SectionHeader";
-import { motion, MotionConfig } from "framer-motion";
+import { motion, MotionConfig, useInView } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function SkillsSection() {
   // Divide skills into 3 different groups
@@ -26,21 +26,15 @@ export default function SkillsSection() {
           description="The tools I use to ship fast, reliable products."
         />
 
-        {/* Rows slide in from alternating sides, one after another */}
+        {/* Each row's skills slide in from alternating sides while the edge
+            fades stay fixed, so no hard edge is ever visible */}
         {[firstRowSkills, secondRowSkills, thirdRowSkills].map((row, i) => (
-          <motion.div
+          <MarqueeRow
             key={i}
-            initial={{ opacity: 0, x: i % 2 ? -120 : 120 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              x: { duration: 1.6, delay: i * 0.18, ease: [0.16, 1, 0.3, 1] },
-              opacity: { duration: 1.1, delay: i * 0.18, ease: "easeOut" },
-            }}
-            style={{ willChange: "transform, opacity" }}
-          >
-            <MarqueeRow skills={row} direction={i % 2 ? "left" : "right"} />
-          </motion.div>
+            index={i}
+            skills={row}
+            direction={i % 2 ? "left" : "right"}
+          />
         ))}
       </div>
     </section>
@@ -52,14 +46,20 @@ export default function SkillsSection() {
 function MarqueeRow({
   skills,
   direction,
+  index,
 }: {
   skills: typeof allSkills;
   direction: "left" | "right";
+  index: number;
 }) {
   const [isPaused, setIsPaused] = useState(false);
+  const rowRef = useRef<HTMLDivElement>(null);
+  // The static row is what gets watched, so it can never be hidden by its own slide
+  const inView = useInView(rowRef, { once: true, amount: 0.3 });
 
   return (
     <div
+      ref={rowRef}
       className="relative"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -68,8 +68,22 @@ function MarqueeRow({
       <div className="absolute left-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-r from-background dark:from-background via-background/80 to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-l from-background dark:from-background via-background/80 to-transparent z-10 pointer-events-none" />
 
-      {/* Marquee Content */}
-      <div className="flex overflow-hidden">
+      {/* Marquee Content: each row opens like a curtain from the centre */}
+      <motion.div
+        className="flex overflow-hidden"
+        initial={{ opacity: 0, y: 24, clipPath: "inset(0 50% 0 50% round 24px)" }}
+        animate={
+          inView
+            ? { opacity: 1, y: 0, clipPath: "inset(0 0% 0 0% round 24px)" }
+            : { opacity: 0, y: 24, clipPath: "inset(0 50% 0 50% round 24px)" }
+        }
+        transition={{
+          duration: 1.3,
+          delay: index * 0.18,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+      >
+        <div className="shrink-0">
         <div
           className={`flex gap-4 md:gap-6 py-8 ${
             direction === "right"
@@ -86,7 +100,8 @@ function MarqueeRow({
             <SkillCard key={`${skill.id}-${index}`} skill={skill} />
           ))}
         </div>
-      </div>
+        </div>
+      </motion.div>
 
       {/* CSS Animations */}
       <style jsx>{`
@@ -138,9 +153,9 @@ function SkillCard({
       onMouseLeave={() => setShowName(false)}
     >
       {/* Glassy Card Container */}
-      <div className="group relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/50 dark:border-border/30 rounded-3xl hover:border-primary/60 dark:hover:border-primary/60 hover:bg-surface/50 dark:hover:bg-surface/50 transition-all duration-300">
+      <div className="group relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 glass backdrop-blur-none border rounded-3xl hover:border-primary/60 transition-[border-color] duration-300">
         {/* Shine Effect */}
-        <div className="absolute inset-0 rounded-2xl overflow-hidden">
+        <div className="absolute inset-0 rounded-3xl overflow-hidden">
           <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-foreground/10 to-transparent"></div>
         </div>
 

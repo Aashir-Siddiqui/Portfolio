@@ -106,7 +106,7 @@ export default function Navbar() {
         <div
           className={`rounded-full ring-1 ring-inset transition-[background-color,box-shadow,padding,backdrop-filter] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
             scrolled
-              ? "ring-black/15 dark:ring-white/15 bg-background/45 dark:bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-200 px-3 sm:px-4"
+              ? "ring-primary/30 glass-nav px-3 sm:px-4"
               : "ring-transparent bg-transparent backdrop-blur-none shadow-none px-0"
           }`}
         >
@@ -205,7 +205,7 @@ export default function Navbar() {
             mobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="rounded-3xl border border-border bg-background/99 dark:bg-background/99 backdrop-blur-xl px-4 py-4 space-y-1">
+          <div className="rounded-3xl glass border bg-background/60 px-4 py-4 space-y-1">
             {navLinks.map((link, index) => (
               <button
                 key={link.name}

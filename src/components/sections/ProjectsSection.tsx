@@ -81,7 +81,7 @@ export default function ProjectsSection() {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="relative flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-border/60 bg-surface/70 p-2 shadow-[inset_0_1px_3px_rgba(0,0,0,0.08)] backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="relative flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full glass border p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {categories.map((category) => {
               const isActive = activeFilter === category;

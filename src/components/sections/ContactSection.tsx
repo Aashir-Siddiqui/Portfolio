@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import {
+  ArrowUpRight,
   Mail,
   Send,
   Linkedin,
@@ -47,6 +48,23 @@ function WhatsAppIcon({ size = 18 }: { size?: number }) {
       />
     </>
   );
+}
+
+// Send icon keeps its gentle fly-away nudge; a plain <button> inside the form submits it
+function SendIcon({ size = 20 }: { size?: number }) {
+  return (
+    <motion.span
+      className="flex"
+      animate={{ x: [0, 3, 0], y: [0, -3, 0] }}
+      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <Send size={size} />
+    </motion.span>
+  );
+}
+
+function SpinnerIcon({ size = 20 }: { size?: number }) {
+  return <Loader2 size={size} className="animate-spin" />;
 }
 
 // Social Links Data
@@ -374,44 +392,22 @@ export default function ContactSection() {
                       required
                       rows={5}
                       placeholder="Tell me about your project..."
-                      className="h-full min-h-[8.5rem] w-full pl-12 pr-4 py-3.5 bg-surface/30 border border-border rounded-3xl text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-none transition-all duration-300 resize-none"
+                      className="h-full min-h-[8.5rem] w-full pl-12 pr-4 py-3.5 bg-surface border border-border rounded-3xl text-foreground placeholder:text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-none transition-all duration-300 resize-none"
                     />
                   </div>
                 </motion.div>
 
-                {/* Submit Button */}
-                <motion.button
-                  variants={item}
-                  whileHover={{ scale: 1.015 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full px-8 py-4 bg-primary hover:bg-primary-hover text-background dark:text-background rounded-full font-semibold transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <motion.div
-                        animate={{
-                          x: [0, 3, 0],
-                          y: [0, -3, 0],
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      >
-                        <Send className="w-5 h-5" />
-                      </motion.div>
-                      Send Message
-                    </>
-                  )}
-                </motion.button>
+                {/* Submit Button: same button as the rest of the site */}
+                <motion.div variants={item}>
+                  <AnimatedButton
+                    label={isLoading ? "Sending..." : "Send Message"}
+                    icon={isLoading ? SpinnerIcon : SendIcon}
+                    iconSize={20}
+                    size="lg"
+                    fullWidth
+                    disabled={isLoading}
+                  />
+                </motion.div>
               </motion.form>
             </div>
 
@@ -426,7 +422,7 @@ export default function ContactSection() {
               {/* Get in Touch via WhatsApp */}
               <motion.div
                 variants={cardItem}
-                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/50 dark:border-border/50 rounded-3xl p-8 transition-colors duration-300 hover:border-primary/40"
+                className="flex flex-1 flex-col justify-center glass border rounded-3xl p-8 transition-colors duration-300 hover:border-primary/50"
               >
                 <h3 className="text-2xl font-bold text-foreground dark:text-foreground mb-4">
                   Quick Response?
@@ -449,7 +445,7 @@ export default function ContactSection() {
               {/* Social Links */}
               <motion.div
                 variants={cardItem}
-                className="flex flex-1 flex-col justify-center bg-surface/30 dark:bg-surface/30 backdrop-blur-xl border border-border/50 dark:border-border/50 rounded-3xl p-8 transition-colors duration-300 hover:border-primary/40"
+                className="flex flex-1 flex-col justify-center glass border rounded-3xl p-8 transition-colors duration-300 hover:border-primary/50"
               >
                 <h3 className="text-2xl font-bold text-foreground dark:text-foreground mb-4">
                   Connect with Me
@@ -468,24 +464,22 @@ export default function ContactSection() {
                       <motion.div
                         key={social.name}
                         variants={socialItem}
-                        className="relative hover:z-20 focus-within:z-20"
+                        className="relative focus-within:z-20"
                         whileHover={{ y: -4 }}
                         whileTap={{ scale: 0.94 }}
                       >
                         <Link
                           href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`group relative flex items-center justify-center p-4 bg-surface/50 dark:bg-surface/50 border border-border/40 dark:border-border/40 rounded-2xl transition-all duration-300 ${social.bgColor} ${social.color}`}
-                        aria-label={social.name}
-                      >
-                        <Icon className="w-6 h-6 text-foreground dark:text-foreground transition-colors duration-300" />
-
-                        {/* Tooltip */}
-                        <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-foreground dark:bg-foreground text-background dark:text-background text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none z-[999]">
-                          {social.name}
-                        </span>
-                      </Link>
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={social.name}
+                          className={`group relative flex flex-col items-center justify-center gap-2 rounded-2xl bg-surface/50 border border-border/40 px-2 py-4 text-foreground transition-[color,background-color,border-color] duration-300 hover:border-current ${social.bgColor} ${social.color}`}
+                        >
+                          <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
+                          <span className="text-xs font-medium opacity-70 transition-opacity duration-300 group-hover:opacity-100">
+                            {social.name}
+                          </span>
+                        </Link>
                       </motion.div>
                     );
                   })}
