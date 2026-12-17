@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Contact } from "lucide-react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import logo from "../../public/logo.svg";
 import { ToggleTheme } from "../components/lightswind/toggle-theme";
 import AnimatedButton from "./AnimatedButton";
@@ -106,7 +106,7 @@ export default function Navbar() {
         <div
           className={`rounded-full ring-1 ring-inset transition-[background-color,box-shadow,padding,backdrop-filter] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
             scrolled
-              ? "ring-primary/30 glass-nav px-3 sm:px-4"
+              ? "ring-primary/30 dark:ring-primary/45 glass-nav px-3 sm:px-4"
               : "ring-transparent bg-transparent backdrop-blur-none shadow-none px-0"
           }`}
         >
@@ -200,60 +200,74 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div
-          className={`md:hidden absolute left-4 right-4 sm:left-6 sm:right-6 top-full mt-2 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-            mobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
-          }`}
-        >
-          <div className="rounded-3xl glass border bg-background/60 px-4 py-4 space-y-1">
-            {navLinks.map((link, index) => (
-              <button
-                key={link.name}
-                onClick={() => scrollToSection(link.href)}
-                className={`w-full text-left px-4 py-3 rounded-xl font-medium transition-all duration-500 transform ${
-                  activeSection === link.href
-                    ? "text-primary"
-                    : "text-muted hover:text-foreground"
-                } ${
-                  mobileMenuOpen
-                    ? "translate-x-0 opacity-100"
-                    : "-translate-x-4 opacity-0"
-                }`}
-                style={{
-                  transitionDelay: mobileMenuOpen ? `${index * 50}ms` : "0ms",
-                }}
-              >
-                {link.name}
-              </button>
-            ))}
-
-            <div
-              className={`pt-3 flex items-center space-x-2 transition-all duration-500 ${
-                mobileMenuOpen
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-4 opacity-0"
-              }`}
-              style={{
-                transitionDelay: mobileMenuOpen ? "300ms" : "0ms",
+        {/* Mobile menu. The glass panel animates itself (no opacity or
+            overflow on a parent), so the backdrop blur stays live all the
+            way through the open and close animation. */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              key="mobile-menu"
+              initial={{ opacity: 0, y: -12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{
+                opacity: 0,
+                y: -8,
+                scale: 0.98,
+                transition: { duration: 0.18, ease: "easeIn" },
               }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: "top center" }}
+              className="md:hidden absolute left-4 right-4 sm:left-6 sm:right-6 top-full mt-2 rounded-3xl glass px-4 py-4 space-y-1"
             >
-              <div className="flex-1 flex justify-center">
-                <ToggleTheme
-                  animationType="circle-spread"
-                  duration={500}
-                  className="p-3 rounded-full transition-all duration-300 transform hover:scale-105 text-muted hover:text-foreground"
+              {navLinks.map((link, index) => (
+                <motion.button
+                  key={link.name}
+                  initial={{ opacity: 0, x: -14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.08 + index * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onClick={() => scrollToSection(link.href)}
+                  className={`block w-full text-left px-4 py-3 rounded-xl font-medium transition-colors duration-300 ${
+                    activeSection === link.href
+                      ? "text-primary"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {link.name}
+                </motion.button>
+              ))}
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.1 + navLinks.length * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="pt-3 flex items-center space-x-2"
+              >
+                <div className="flex-1 flex justify-center">
+                  <ToggleTheme
+                    animationType="circle-spread"
+                    duration={500}
+                    className="p-3 rounded-full transition-all duration-300 transform hover:scale-105 text-muted hover:text-foreground"
+                  />
+                </div>
+                <AnimatedButton
+                  label="Contact"
+                  icon={Contact}
+                  iconSize={18}
+                  onClick={() => scrollToSection("contact")}
+                  size="lg"
                 />
-              </div>
-              <AnimatedButton
-                label="Contact"
-                icon={Contact}
-                iconSize={18}
-                onClick={() => scrollToSection("contact")}
-                size="lg"
-              />
-            </div>
-          </div>
-        </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.nav>
   );

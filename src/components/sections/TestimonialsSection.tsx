@@ -94,23 +94,14 @@ export default function TestimonialsSection() {
                   key={testimonial.id}
                   className="min-w-0 flex-[0_0_100%] px-3 sm:flex-[0_0_50%] lg:flex-[0_0_33.3333%]"
                 >
-                  <motion.div
-                    className="h-full"
-                    initial={{ opacity: 0, y: 60, scale: 0.92 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 120,
-                      damping: 16,
-                      delay: (index % 3) * 0.15,
-                    }}
-                  >
+                  {/* No per-card entrance animation here: the carousel itself
+                      fades in once, and cards just slide in from the side */}
+                  <div className="h-full">
                     <TestimonialCard
                       testimonial={testimonial}
                       isActive={index === selectedIndex}
                     />
-                  </motion.div>
+                  </div>
                 </div>
               ))}
             </div>

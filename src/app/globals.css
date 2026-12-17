@@ -144,38 +144,63 @@ html {
   ) !important;
 }
 
-/* Glass surfaces with a touch of the primary colour. They sit in the components
-   layer, so a utility class (like a hover border) can still override them. */
+/* Glass surfaces. One recipe: a translucent tint, a soft diagonal sheen,
+   a strong blur, and layered edges (light top edge, shaded bottom edge, drop
+   shadow) so the surface reads as a real pane of glass that blends into the
+   page behind it. Light and dark use different strengths, because the dark
+   primary is a soft grey and needs a stronger tint to show. They sit in the
+   components layer, so a utility class (like a hover border) can override. */
 @layer components {
-  .glass {
-    background-color: color-mix(in srgb, var(--background) 45%, transparent);
-    background-image: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--primary) 16%, transparent),
-      color-mix(in srgb, var(--primary) 3%, transparent) 60%
-    );
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    backdrop-filter: blur(20px) saturate(1.6);
-    border-color: color-mix(in srgb, var(--primary) 100%, transparent);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  :root {
+    --glass-tint: 16%;
+    --glass-nav-tint: 14%;
+    --glass-sheen: rgb(255 255 255 / 0.55);
+    --glass-edge: color-mix(in srgb, var(--primary) 50%, transparent);
+    --glass-shade: rgb(0 0 0 / 0.05);
+    --glass-drop: 0 14px 34px -16px rgb(0 60 68 / 0.35);
   }
 
-  /* Light theme: a white edge would vanish, so the top edge gets a primary one */
-  :root:not(.dark) .glass,
-  :root:not(.dark) .glass-nav {
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--primary) 45%, transparent);
+  .dark {
+    --glass-tint: 26%;
+    --glass-nav-tint: 30%;
+    --glass-sheen: rgb(255 255 255 / 0.12);
+    --glass-edge: rgb(255 255 255 / 0.26);
+    --glass-shade: rgb(0 0 0 / 0.35);
+    --glass-drop: 0 16px 38px -16px rgb(0 0 0 / 0.75);
   }
 
-  /* Navbar once scrolled: same glass, but a plain colour so it can fade in */
+  .glass,
+  .glass-card {
+    background-color: color-mix(in srgb, var(--background) 34%, transparent);
+    background-image:
+      linear-gradient(135deg, var(--glass-sheen) 0%, transparent 40%),
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--primary) var(--glass-tint), transparent) 0%,
+        color-mix(in srgb, var(--primary) 4%, transparent) 70%
+      );
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    backdrop-filter: blur(22px) saturate(1.8);
+    border-width: 1px;
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--primary) 32%, transparent);
+  }
+
+  /* Navbar once scrolled: same glass, but a plain colour (no gradient image)
+     so it can fade in smoothly. In dark mode the primary tint is stronger. */
   .glass-nav {
     background-color: color-mix(
       in srgb,
-      color-mix(in srgb, var(--primary) 14%, var(--background)) 55%,
+      color-mix(in srgb, var(--primary) var(--glass-nav-tint), var(--background))
+        55%,
       transparent
     );
-    -webkit-backdrop-filter: blur(24px) saturate(1.8);
-    backdrop-filter: blur(24px) saturate(1.8);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+    -webkit-backdrop-filter: blur(26px) saturate(1.9);
+    backdrop-filter: blur(26px) saturate(1.9);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--glass-drop);
   }
 }
 
