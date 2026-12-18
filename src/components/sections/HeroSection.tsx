@@ -52,6 +52,7 @@ export default function HeroSection() {
             src="/hero.png"
             alt="Hero Background"
             fill
+            sizes="100vw"
             priority
             className="hero-image object-cover object-top pointer-events-none transition-opacity duration-500"
           />
