@@ -1033,7 +1033,7 @@ export default function AIChatbot() {
                   intensity={1}
                   shineWidth={80}
                   pauseOnHover={true}
-                  repeat="infinity"
+                  repeat="infinite"
                   gradientType="linear"
                   className="text-gray-light text-xs"
                 >

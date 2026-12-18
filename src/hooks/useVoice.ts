@@ -494,18 +494,20 @@ export function useSpeechSynthesis() {
       abortRef.current = controller;
 
       // At most two pieces are generated at the same time
-      const results: Promise<Blob | null>[] = [];
+      const results: (Promise<Blob | null> | undefined)[] = [];
       let running = 0;
       const ensure = (index: number): Promise<Blob | null> => {
-        if (results[index]) return results[index];
+        const existing = results[index];
+        if (existing) return existing;
         running += 1;
-        results[index] = requestAudio(chunks[index], false, controller.signal)
+        const request = requestAudio(chunks[index], false, controller.signal)
           .catch(() => null)
           .finally(() => {
             running -= 1;
             fill();
           });
-        return results[index];
+        results[index] = request;
+        return request;
       };
       const fill = () => {
         for (let i = 0; i < chunks.length && running < 2; i++) ensure(i);
