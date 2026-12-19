@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import ShinyText from "./lightswind/shiny-text";
 import { useSpeechRecognition, useSpeechSynthesis } from "@/hooks/useVoice";
+import posthog from "posthog-js";
 
 interface Message {
   id: string;
@@ -297,6 +298,11 @@ export default function AIChatbot() {
     }
   }, [voiceLang, autoSpeak]);
 
+  // Analytics: chat window opened
+  useEffect(() => {
+    if (isOpen) posthog.capture("chatbot_opened");
+  }, [isOpen]);
+
   // Never keep the mic or speaker running after the chat closes
   useEffect(() => {
     if (!isOpen) {
@@ -449,6 +455,13 @@ export default function AIChatbot() {
     }
     saveRateLimitData(newCount, currentResetTime);
     if (newCount >= MESSAGE_LIMIT) setIsRateLimited(true);
+
+    // Analytics: only the language and how it was sent, never the message text
+    posthog.capture("chatbot_message_sent", {
+      lang: voiceLang,
+      via: textOverride ? "suggestion_or_voice" : "typed",
+      message_number: newCount,
+    });
 
     // Recent turns (without the welcome message) so follow-ups make sense
     const history = messages

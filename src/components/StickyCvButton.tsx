@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Check } from "lucide-react";
 import { Download } from "@/components/lightswind/Download";
+import posthog from "posthog-js";
 
 const CV_PATH = "/cv/Aashir-Siddiqui-CV.pdf";
 const CV_FILE_NAME = "Aashir-Siddiqui-CV.pdf";
@@ -60,6 +61,7 @@ export default function StickyCvButton() {
     link.click();
     document.body.removeChild(link);
     setAutoOpen(false);
+    posthog.capture("cv_downloaded");
 
     // Success feedback: the icon turns into a tick and a ring draws around it
     setDownloaded(true);

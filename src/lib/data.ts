@@ -88,6 +88,8 @@ export const allSkills = [
   { id: "53", name: "Neon", logo: "/skills/neon-db.svg" },
   { id: "54", name: "MS Word", logo: "/skills/word.svg" },
   { id: "55", name: "PWA", logo: "/skills/pwa.svg" },
+  { id: "56", name: "GSAP", logo: "/skills/gsap.svg" },
+  { id: "57", name: "Framer", logo: "/skills/framer.svg" },
 ];
 
 export const resumeData = {

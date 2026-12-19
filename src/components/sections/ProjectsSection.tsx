@@ -317,7 +317,7 @@ function ProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-background"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border text-foreground bg-foreground/10 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-background"
           >
             <X className="h-5 w-5" />
           </button>
@@ -413,7 +413,7 @@ function ProjectModal({
               {project.techStack.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-full border border-border bg-background/40 px-3 py-1.5 text-xs font-medium text-foreground/80"
+                  className="rounded-full border border-border bg-foreground/10 px-3 py-1.5 text-xs font-medium text-foreground/80"
                 >
                   {tech}
                 </li>
@@ -441,7 +441,7 @@ function ProjectModal({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border/70 px-5 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:bg-surface dark:border-white/10 sm:flex-none sm:px-8"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border bg-foreground/10 px-5 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:bg-background/10 sm:flex-none sm:px-8"
               >
                 <Github className="h-4 w-4" />
                 Code
